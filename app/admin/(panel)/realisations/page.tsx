@@ -1,18 +1,35 @@
 import Link from "next/link";
-import { asc, desc } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { requireUser } from "@/lib/admin/dal";
 import { formatDate } from "@/lib/admin/util";
 import { Empty, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
 import ConfirmButton from "@/components/admin/ConfirmButton";
-import { deleteCaseStudy } from "@/lib/admin/actions";
+import { deleteCaseStudy, unpublishCaseStudy } from "@/lib/admin/actions";
 
 export const metadata = { title: "Réalisations" };
 
-export default async function CasesPage() {
+const FILTERS = [
+  { key: undefined, label: "Toutes" },
+  { key: "publiees", label: "Publiées" },
+  { key: "brouillons", label: "Brouillons" },
+] as const;
+
+export default async function CasesPage({ searchParams }: { searchParams: Promise<{ filtre?: string }> }) {
   await requireUser();
-  const items = await db.select().from(schema.caseStudies).orderBy(asc(schema.caseStudies.sortOrder), desc(schema.caseStudies.updatedAt));
+  const { filtre } = await searchParams;
+  const status = filtre === "brouillons" ? "draft" : filtre === "publiees" ? "published" : undefined;
+  const all = await db
+    .select({ status: schema.caseStudies.status })
+    .from(schema.caseStudies);
+  const count = { undefined: all.length, publiees: all.filter((c) => c.status === "published").length, brouillons: all.filter((c) => c.status === "draft").length };
+  const items = await db
+    .select()
+    .from(schema.caseStudies)
+    .where(status ? eq(schema.caseStudies.status, status) : undefined)
+    .orderBy(asc(schema.caseStudies.sortOrder), desc(schema.caseStudies.updatedAt));
+  const here = "/admin/realisations" + (status ? `?filtre=${filtre}` : "");
   return (
     <>
       <PageHead title="Réalisations" text="Les études de cas : chaque réalisation a sa page /realisations/adresse.">
@@ -22,6 +39,17 @@ export default async function CasesPage() {
         </Link>
       </PageHead>
       <section className="adm-card">
+        <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+          {FILTERS.map((f) => (
+            <Link
+              key={f.label}
+              href={f.key ? `/admin/realisations?filtre=${f.key}` : "/admin/realisations"}
+              className={"adm-btn adm-btn--sm" + ((status ? filtre : undefined) === f.key ? "" : " adm-btn--ghost")}
+            >
+              {f.label} ({count[String(f.key) as keyof typeof count]})
+            </Link>
+          ))}
+        </div>
         {items.length ? (
           <table className="adm-table">
             <thead>
@@ -56,13 +84,19 @@ export default async function CasesPage() {
                       <Link href={`/admin/realisations/${c.id}`} className="adm-btn adm-btn--sm">{Icons.edit}Modifier</Link>
                       {/* suppression possible seulement en brouillon */}
                       {c.status === "draft" ? (
-                        <ConfirmButton action={deleteCaseStudy.bind(null, c.id)} confirm={`Supprimer définitivement « ${c.client || c.title} » ?`} label="Supprimer">
+                        <ConfirmButton action={deleteCaseStudy.bind(null, c.id, here)} confirm={`Supprimer définitivement « ${c.client || c.title} » ?`} label="Supprimer">
                           {Icons.trash}
                         </ConfirmButton>
                       ) : (
-                        <button type="button" className="adm-btn adm-btn--danger adm-btn--sm" disabled aria-label="Supprimer : passez d'abord en brouillon" title="Passez d'abord en brouillon pour supprimer" data-tip="Passez d'abord en brouillon">
+                        <ConfirmButton
+                          action={unpublishCaseStudy.bind(null, c.id)}
+                          confirm={`« ${c.client || c.title} » est publiée : la passer en brouillon (elle sera retirée du site) ?
+
+Vous pourrez ensuite la supprimer.`}
+                          label="Passer en brouillon pour supprimer"
+                        >
                           {Icons.trash}
-                        </button>
+                        </ConfirmButton>
                       )}
                     </div>
                   </td>
@@ -71,9 +105,13 @@ export default async function CasesPage() {
             </tbody>
           </table>
         ) : (
+          status ? (
+            <Empty title={status === "draft" ? "Aucune réalisation en brouillon" : "Aucune réalisation publiée"} text="Les autres réalisations sont dans l'onglet « Toutes »." />
+          ) : (
           <Empty title="Aucune réalisation pour l'instant" text="Ajoutez les études de cas qui apparaîtront sur la page Réalisations.">
             <Link href="/admin/realisations/nouvelle" className="adm-btn adm-btn--primary adm-btn--sm">Nouvelle réalisation</Link>
           </Empty>
+          )
         )}
       </section>
     </>

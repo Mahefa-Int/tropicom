@@ -15,6 +15,7 @@ type Other = { id: number; client: string | null; title: string; status: string 
 type Keyed<T> = T & { _k: number };
 
 const LINES = "Un retour à la ligne ici = un retour à la ligne sur ordinateur (ignoré sur mobile).";
+const PARAS = "Une ligne vide = un nouveau paragraphe. **mot** = mot en gras.";
 
 function Card({ n, title, text, children }: { n?: string; title: string; text?: string; children: React.ReactNode }) {
   return (
@@ -117,7 +118,7 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
         {state?.error && <p className="adm-alert adm-alert--error">{state.error}</p>}
         {state?.ok && <p className="adm-alert adm-alert--ok">{state.ok}</p>}
 
-        <Card title="En-tête" text="Haut de la page : fil d’Ariane, grand titre et tableau d’informations à droite.">
+        <Card title="En-tête" text="Haut de la page : fil d’Ariane, grand titre et description à droite.">
           <div className="adm-field">
             <label htmlFor="client">Nom du client</label>
             <input
@@ -136,24 +137,10 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
           </div>
           {Text({ label: "Titre · 1re ligne (en jaune)", value: d.titleLead, onChange: (v) => set("titleLead", v), ph: "ex. Grand Hôtel Diego :" })}
           {Area({ label: "Titre · suite (en blanc)", value: d.titleRest, onChange: (v) => set("titleRest", v), rows: 2, ph: "reprendre la main sur la\nréservation directe." })}
-          <div className="adm-field">
-            <label>Tableau d’informations</label>
-            {List({
-              field: "meta",
-              items: d.meta,
-              blank: { label: "", value: "" },
-              add: "Ajouter une ligne",
-              render: (m, upd) => (
-                <div className="adm-row adm-row--tight">
-                  <input className="adm-input" value={m.label} onChange={(e) => upd({ label: e.target.value })} placeholder="Intitulé (ex. Territoire)" />
-                  <input className="adm-input" value={m.value} onChange={(e) => upd({ value: e.target.value })} placeholder="Valeur (ex. Antsiranana, Madagascar)" />
-                </div>
-              ),
-            })}
-          </div>
+          {Area({ label: "Description (à droite du titre)", value: d.description, onChange: (v) => set("description", v), rows: 4, ph: "Quelques phrases pour présenter le projet." })}
         </Card>
 
-        <Card title="Photo principale" text="Grande photo sous le titre, avec sa légende (en bas à gauche) et un chiffre clé (en bas à droite).">
+        <Card title="Photo principale" text="Grande photo sous le titre.">
           <div className="adm-row">
             <ImageField name="coverUrl" initial={item?.coverUrl} label="Photo" hint="Format paysage, 2800 × 1240 idéalement." />
             <ImageField
@@ -163,44 +150,41 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
               onChange={(url) => set("thumb", url)}
             />
           </div>
-          {Text({ label: "Description de la photo (accessibilité)", value: d.hero.alt, onChange: (v) => sub("hero", "alt", v), ph: "ex. Façade de l’hôtel au coucher du soleil" })}
-          {Text({ label: "Légende", value: d.hero.caption, onChange: (v) => sub("hero", "caption", v), ph: "ex. Photo · façade et piscine, golden hour" })}
+        </Card>
+
+        <Card n="01" title="Le contexte">
+          {Area({ label: "Texte", value: d.context, onChange: (v) => set("context", v), rows: 6, hint: PARAS, ph: "Situé à proximité de l’aéroport d’Ivato, **San Cristobal Boutique Hôtel** associe…" })}
+        </Card>
+
+        <Card n="02" title="Le défi">
+          {Area({ label: "Question (grande phrase, trait jaune à gauche)", value: d.stake, onChange: (v) => set("stake", v), rows: 2, ph: "Comment traduire l’élégance d’un établissement hôtelier à travers une communication digitale attractive ?" })}
+          {Area({ label: "Texte", value: d.stakeText, onChange: (v) => set("stakeText", v), rows: 5, hint: PARAS })}
+        </Card>
+
+        <Card n="03" title="Notre approche">
+          {Area({ label: "Texte", value: d.answerText, onChange: (v) => set("answerText", v), rows: 4, hint: PARAS, ph: "Pour répondre à ces objectifs, Tropi’Com a déployé…" })}
           <div className="adm-row">
-            {Text({ label: "Chiffre clé", value: d.hero.stat, onChange: (v) => sub("hero", "stat", v), ph: "ex. 8,8 %" })}
-            {Text({ label: "Texte du chiffre", value: d.hero.statText, onChange: (v) => sub("hero", "statText", v), ph: "ex. d’engagement · vidéo du 23 août" })}
+            {Text({ label: "Phrase d’accroche facultative · début (en blanc)", value: d.answerLead, onChange: (v) => set("answerLead", v), ph: "ex. Une même logique :" })}
+            {Text({ label: "Phrase d’accroche · suite (en jaune)", value: d.answerHighlight, onChange: (v) => set("answerHighlight", v) })}
           </div>
-          <small className="adm-hint">Laisser le chiffre vide pour masquer la carte.</small>
-        </Card>
-
-        <Card n="01" title="Contexte">
-          {Area({ label: "Texte", value: d.context, onChange: (v) => set("context", v), rows: 3 })}
-        </Card>
-
-        <Card n="02" title="L’enjeu" text="Phrase forte, avec un trait jaune à gauche.">
-          {Area({ label: "Texte", value: d.stake, onChange: (v) => set("stake", v), rows: 3 })}
-        </Card>
-
-        <Card n="03" title="Notre réponse">
-          {Text({ label: "Début de la phrase (en blanc)", value: d.answerLead, onChange: (v) => set("answerLead", v), ph: "ex. Une même logique :" })}
-          {Area({ label: "Suite de la phrase (en jaune)", value: d.answerHighlight, onChange: (v) => set("answerHighlight", v), rows: 2 })}
           <div className="adm-field">
-            <label>Leviers (cartes numérotées automatiquement)</label>
+            <label>Axes (sur le site, un clic sur le titre déplie sa description)</label>
             {List({
               field: "levers",
               items: d.levers,
               blank: { title: "", text: "" },
-              add: "Ajouter un levier",
+              add: "Ajouter un axe",
               render: (l, upd, i) => (
                 <div className="adm-stack adm-stack--tight">
-                  <input className="adm-input" value={l.title} onChange={(e) => upd({ title: e.target.value })} placeholder={`Levier 0${i + 1} · titre`} />
-                  <textarea className="adm-textarea" rows={2} value={l.text} onChange={(e) => upd({ text: e.target.value })} placeholder="Description (retour à la ligne = retour à la ligne sur ordinateur)" style={{ minHeight: 72 }} />
+                  <input className="adm-input" value={l.title} onChange={(e) => upd({ title: e.target.value })} placeholder={`Axe ${i + 1} · titre (ex. Création de contenus)`} />
+                  <textarea className="adm-textarea" rows={4} value={l.text} onChange={(e) => upd({ text: e.target.value })} placeholder="Description (ligne vide = nouveau paragraphe, **mot** = gras)" style={{ minHeight: 120 }} />
                 </div>
               ),
             })}
           </div>
         </Card>
 
-        <Card title="Visuels" text="Grandes images pleine largeur après « Notre réponse », dans l’ordre de la liste. Leur hauteur suit leur format.">
+        <Card title="Visuels" text="Grandes images pleine largeur après « Notre approche », dans l’ordre de la liste. Leur hauteur suit leur format.">
           {List({
             field: "gallery",
             items: d.gallery,
@@ -219,44 +203,8 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
           })}
         </Card>
 
-        <Card n="04" title="Résultats">
-          <div className="adm-row">
-            {Text({ label: "Titre", value: d.resultsTitle, onChange: (v) => set("resultsTitle", v) })}
-            {Text({ label: "Note à droite du titre", value: d.resultsNote, onChange: (v) => set("resultsNote", v), ph: "ex. Réseaux sociaux · août 2026" })}
-          </div>
-          <div className="adm-field">
-            <label>Chiffres (3 idéalement ; le premier est sur fond gris)</label>
-            {List({
-              field: "results",
-              items: d.results,
-              blank: { value: "", label: "", note: "" },
-              add: "Ajouter un chiffre",
-              max: 6,
-              render: (r, upd) => (
-                <div className="adm-row adm-row--3">
-                  <input className="adm-input" value={r.value} onChange={(e) => upd({ value: e.target.value })} placeholder="Chiffre (ex. 635)" />
-                  <input className="adm-input" value={r.label} onChange={(e) => upd({ label: e.target.value })} placeholder="Libellé (ex. clics vers le site)" />
-                  <input className="adm-input" value={r.note} onChange={(e) => upd({ note: e.target.value })} placeholder="Précision (ex. contre 3,6 %…)" />
-                </div>
-              ),
-            })}
-          </div>
-          <div className="adm-row">
-            {Text({ label: "Bandeau · partie en gras", value: d.highlight.strong, onChange: (v) => sub("highlight", "strong", v), ph: "ex. La vidéo piscine atteint 8,8 % d’engagement" })}
-            {Text({ label: "Bandeau · suite", value: d.highlight.text, onChange: (v) => sub("highlight", "text", v), ph: "ex. : les formats courts font la différence." })}
-          </div>
-          <small className="adm-hint">Laisser le bandeau vide pour le masquer.</small>
-        </Card>
-
-        <Card n="05" title="Verbatim" text="Laisser la citation vide pour masquer la section (et son entrée dans le sommaire).">
-          {Area({ label: "Citation (sans guillemets)", value: d.quote.text, onChange: (v) => sub("quote", "text", v), rows: 3, hint: "" })}
-          <div className="adm-row">
-            {Text({ label: "Nom", value: d.quote.name, onChange: (v) => sub("quote", "name", v) })}
-            {Text({ label: "Fonction · structure", value: d.quote.role, onChange: (v) => sub("quote", "role", v), ph: "ex. Directeur · Grand Hôtel Diego" })}
-          </div>
-          <div style={{ maxWidth: 220 }}>
-            <ImageField initial={d.quote.avatar} label="Photo (portrait)" hint="Carrée de préférence." onChange={(url) => sub("quote", "avatar", url)} />
-          </div>
+        <Card n="04" title="Le résultat" text="Texte après les axes de « Notre approche ». Laisser vide pour masquer la section.">
+          {Area({ label: "Texte", value: d.resultsText, onChange: (v) => set("resultsText", v), rows: 6, hint: PARAS, ph: "Shiira Tours dispose désormais d’une identité visuelle renouvelée…" })}
         </Card>
 
       </div>

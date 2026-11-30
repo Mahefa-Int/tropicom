@@ -3,6 +3,7 @@ import MethodBlock from "@/components/MethodBlock";
 import RevealObserver from "@/components/RevealObserver";
 import HorizontalCases from "@/components/HorizontalCases";
 import GalleryCases from "@/components/GalleryCases";
+import AxesDemos from "@/components/AxesDemos";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { caseCard, parseDetails } from "@/lib/cases";
@@ -23,6 +24,7 @@ export default async function EssaiPage() {
   const cases = rows.map((r) => caseCard(r, parseDetails(r.details)));
   return (
     <>
+    <AxesDemos />
     <main className="essai">
       <h1>Essai : défilement horizontal des études de cas</h1>
     </main>

@@ -9,11 +9,10 @@ import type { CaseData } from "@/lib/cases";
  * Contenu géré dans l'admin (Réalisations) ; voir lib/cases.ts. Une section vide est masquée, avec son entrée du sommaire.
  */
 const SECTIONS = [
-  { id: "contexte", label: "Contexte" },
-  { id: "enjeu", label: "L’enjeu" },
-  { id: "reponse", label: "Notre réponse" },
-  { id: "resultats", label: "Résultats" },
-  { id: "verbatim", label: "Verbatim" },
+  { id: "contexte", label: "Le contexte" },
+  { id: "enjeu", label: "Le défi" },
+  { id: "reponse", label: "Notre approche" },
+  { id: "resultat", label: "Le résultat" },
 ];
 
 const splitLines = (text: string) =>
@@ -38,16 +37,73 @@ function br(text: string) {
   ));
 }
 const has = (t: string) => t.trim().length > 0;
+
+/** **mot** → gras */
+function inline(text: string) {
+  return text
+    .split(/(\*\*[^*]+\*\*)/)
+    .map((part, i) => (part.length > 4 && part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part));
+}
+/** texte long : une ligne vide = un nouveau paragraphe ; un simple retour à la ligne = un retour à la ligne */
+function paras(text: string) {
+  return text
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p, i) => {
+      const lines = p.split(/\r?\n/);
+      return (
+        <p key={i}>
+          {lines.map((l, j) => (
+            <span key={j}>
+              {inline(l)}
+              {j < lines.length - 1 && <br />}
+            </span>
+          ))}
+        </p>
+      );
+    });
+}
 const nn = (i: number) => String(i + 1).padStart(2, "0");
+
+/** axes de « Notre approche » : lignes numérotées ; au survol un fond jaune glisse, au clic la description se déplie */
+function Axes({ items }: { items: { title: string; text: string }[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <ul className="cs-axes">
+      {items.map((a, i) => {
+        const can = has(a.text);
+        const on = open === i;
+        return (
+          <li key={i} className={on ? "is-open" : undefined} style={{ "--i": i } as React.CSSProperties}>
+            <h3>
+              <button type="button" className={can ? undefined : "is-static"} aria-expanded={can ? on : undefined} disabled={!can} onClick={() => setOpen(on ? null : i)}>
+                <span className="cs-axl-n">{nn(i)}</span>
+                <span className="cs-axl-t">{a.title}</span>
+                {can && <span className="cs-axl-plus" aria-hidden="true" />}
+              </button>
+            </h3>
+            {can && (
+              <div className="cs-axl-body">
+                <div>
+                  <div className="cs-text">{paras(a.text)}</div>
+                </div>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export default function CaseStudy({ data }: { data: CaseData }) {
   const d = data.details;
   const show: Record<string, boolean> = {
     contexte: has(d.context),
-    enjeu: has(d.stake),
-    reponse: has(d.answerLead) || has(d.answerHighlight) || d.levers.some((l) => has(l.title)),
-    resultats: d.results.some((r) => has(r.value)) || has(d.highlight.strong),
-    verbatim: has(d.quote.text),
+    enjeu: has(d.stake) || has(d.stakeText),
+    reponse: has(d.answerLead) || has(d.answerHighlight) || has(d.answerText) || d.levers.some((l) => has(l.title)),
+    resultat: has(d.resultsText),
   };
   const sections = SECTIONS.filter((s) => show[s.id]);
   const ids = sections.map((s) => s.id).join();
@@ -78,10 +134,8 @@ export default function CaseStudy({ data }: { data: CaseData }) {
     history.replaceState(null, "", "#" + id);
   };
 
-  const meta = d.meta.filter((m) => has(m.label) || has(m.value));
   const levers = d.levers.filter((l) => has(l.title) || has(l.text));
   const gallery = d.gallery.filter((g) => g.src);
-  const results = d.results.filter((r) => has(r.value) || has(r.label));
 
   return (
     <article className="cs">
@@ -107,39 +161,14 @@ export default function CaseStudy({ data }: { data: CaseData }) {
             </span>
           ))}
         </h1>
-        {meta.length > 0 && (
-          <dl className="cs-meta">
-            {meta.map((m, i) => (
-              <div key={i}>
-                <dt>{m.label}</dt>
-                <dd>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        {has(d.description) && <p className="cs-desc">{d.description}</p>}
       </header>
 
       {/* ---------- photo ---------- */}
       {data.heroSrc && (
         <figure className="cs-hero" data-reveal>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={data.heroSrc} alt={d.hero.alt} fetchPriority="high" />
-          {has(d.hero.caption) && (
-            <figcaption className="cs-caption">
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <rect x="2" y="2.5" width="12" height="11" rx="2" />
-                <circle cx="6" cy="6.5" r="1.2" />
-                <path d="m14 11-3.2-3.2L5 13.5" />
-              </svg>
-              <span>{d.hero.caption}</span>
-            </figcaption>
-          )}
-          {has(d.hero.stat) && (
-            <p className="cs-hero-stat">
-              <b>{d.hero.stat}</b>
-              <span>{d.hero.statText}</span>
-            </p>
-          )}
+          <img src={data.heroSrc} alt={d.hero.alt || data.name} fetchPriority="high" />
         </figure>
       )}
 
@@ -161,37 +190,36 @@ export default function CaseStudy({ data }: { data: CaseData }) {
           <div className="cs-main">
             {show.contexte && (
               <section id="cs-contexte" className="cs-sec cs-ctx" data-reveal aria-labelledby="cs-ctx-l">
-                <p className="cs-label" id="cs-ctx-l">Contexte</p>
-                <p className="cs-ctx-t">{br(d.context)}</p>
+                <p className="cs-label" id="cs-ctx-l">Le contexte</p>
+                <div className="cs-text cs-ctx-t">{paras(d.context)}</div>
               </section>
             )}
 
             {show.enjeu && (
               <section id="cs-enjeu" className="cs-sec cs-stake" data-reveal aria-labelledby="cs-stake-l">
-                <p className="cs-label" id="cs-stake-l">L’enjeu</p>
-                <h2 className="cs-stake-t">{br(d.stake)}</h2>
+                <p className="cs-label" id="cs-stake-l">Le défi</p>
+                {has(d.stake) && <h2 className="cs-stake-t">{br(d.stake)}</h2>}
+                {has(d.stakeText) && <div className="cs-text">{paras(d.stakeText)}</div>}
               </section>
             )}
 
             {show.reponse && (
               <section id="cs-reponse" className="cs-sec cs-answer" data-reveal aria-labelledby="cs-answer-l">
-                <p className="cs-label" id="cs-answer-l">Notre réponse</p>
+                <p className="cs-label" id="cs-answer-l">Notre approche</p>
+                {has(d.answerText) && <div className="cs-text">{paras(d.answerText)}</div>}
                 {(has(d.answerLead) || has(d.answerHighlight)) && (
                   <p className="cs-answer-t">
                     {d.answerLead} <em>{br(d.answerHighlight)}</em>
                   </p>
                 )}
-                {levers.length > 0 && (
-                  <ol className="cs-levers">
-                    {levers.map((l, i) => (
-                      <li key={i} className="cs-lever">
-                        <span className="cs-lever-n">Levier {nn(i)}</span>
-                        <h3>{l.title}</h3>
-                        <p>{br(l.text)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                )}
+                {levers.length > 0 && <Axes items={levers} />}
+              </section>
+            )}
+
+            {show.resultat && (
+              <section id="cs-resultat" className="cs-sec cs-result" data-reveal aria-labelledby="cs-result-l">
+                <p className="cs-label" id="cs-result-l">Le résultat</p>
+                <div className="cs-text">{paras(d.resultsText)}</div>
               </section>
             )}
           </div>
@@ -208,72 +236,6 @@ export default function CaseStudy({ data }: { data: CaseData }) {
             </figure>
           ))}
         </div>
-      )}
-
-      {/* ---------- résultats ---------- */}
-      {show.resultats && (
-        <section id="cs-resultats" className="cs-results" data-reveal aria-labelledby="cs-results-t">
-          <p className="cs-label">Résultats</p>
-          <div className="cs-results-head">
-            <h2 id="cs-results-t">{d.resultsTitle}</h2>
-            {has(d.resultsNote) && <p>{d.resultsNote}</p>}
-          </div>
-          {results.length > 0 && (
-            <ol className="cs-kpis" style={{ "--n": Math.min(results.length, 3) } as React.CSSProperties}>
-              {results.map((r, i) => (
-                <li key={i} className="cs-kpi">
-                  <span className="cs-kpi-n">{nn(i)}</span>
-                  <b>{r.value}</b>
-                  <span className="cs-kpi-l">{r.label}</span>
-                  {has(r.note) && <small>{r.note}</small>}
-                </li>
-              ))}
-            </ol>
-          )}
-          {has(d.highlight.strong) && (
-            <p className="cs-highlight">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <circle cx="10" cy="10" r="9" />
-                <path d="M8.2 6.6v6.8l5.3-3.4z" />
-              </svg>
-              <span>
-                <strong>{d.highlight.strong}</strong> {d.highlight.text}
-              </span>
-            </p>
-          )}
-        </section>
-      )}
-
-      {/* ---------- verbatim ---------- */}
-      {show.verbatim && (
-        <section id="cs-verbatim" className="cs-quote" data-reveal aria-label="Verbatim">
-          <svg className="cs-quote-mark" viewBox="0 0 73 50" aria-hidden="true">
-            <path d="M14 0h22L22 50H0zM51 0h22L59 50H37z" />
-          </svg>
-          <figure>
-            <blockquote>« {d.quote.text.trim()} »</blockquote>
-            {(has(d.quote.name) || has(d.quote.role)) && (
-              <figcaption>
-                <span className="cs-avatar" aria-hidden="true">
-                  {d.quote.avatar ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={d.quote.avatar} alt="" />
-                  ) : (
-                    <svg viewBox="0 0 16 16">
-                      <rect x="2" y="2.5" width="12" height="11" rx="2" />
-                      <circle cx="6" cy="6.5" r="1.2" />
-                      <path d="m14 11-3.2-3.2L5 13.5" />
-                    </svg>
-                  )}
-                </span>
-                <span>
-                  <b>{d.quote.name}</b>
-                  <small>{d.quote.role}</small>
-                </span>
-              </figcaption>
-            )}
-          </figure>
-        </section>
       )}
 
       {/* ---------- appel à l'action (identique sur toutes les réalisations) · projet suivant ---------- */}

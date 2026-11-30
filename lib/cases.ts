@@ -14,18 +14,28 @@ const img = z.object({ src: s(255), alt: s(255), w: z.number().int().nonnegative
 export const DetailsSchema = z.object({
   titleLead: s(200),
   titleRest: s(400),
+  /** texte court à droite du titre (en-tête) */
+  description: s(800),
+  /** ancien tableau d’informations (Client, Territoire…), plus affiché */
   meta: z.array(z.object({ label: s(60), value: s(160) })).max(8).catch([]),
   hero: z.object({ alt: s(255), caption: s(200), stat: s(30), statText: s(120) }).catch({ alt: "", caption: "", stat: "", statText: "" }),
   /** vignette carrée pour les listes (page Réalisations, « Projet suivant ») ; vide = photo principale */
   thumb: s(255),
-  context: s(1500),
+  /** textes longs : une ligne vide = un nouveau paragraphe, **mot** = gras */
+  context: s(3000),
+  /** « Le défi » : la question (grande phrase) puis le texte */
   stake: s(800),
+  stakeText: s(3000),
+  /** « Notre approche » : texte, phrase d’accroche facultative, puis les axes cliquables (titre + description) */
   answerLead: s(200),
   answerHighlight: s(800),
-  levers: z.array(z.object({ title: s(160), text: s(600) })).max(8).catch([]),
+  answerText: s(3000),
+  levers: z.array(z.object({ title: s(160), text: s(3000) })).max(8).catch([]),
   gallery: z.array(img).max(12).catch([]),
   resultsTitle: s(120),
   resultsNote: s(120),
+  /** texte du résultat (« Le résultat », « Le projet en quelques mots »…) */
+  resultsText: s(3000),
   results: z.array(z.object({ value: s(30), label: s(120), note: s(120) })).max(6).catch([]),
   highlight: z.object({ strong: s(300), text: s(300) }).catch({ strong: "", text: "" }),
   quote: z.object({ text: s(1200), name: s(120), role: s(160), avatar: s(255) }).catch({ text: "", name: "", role: "", avatar: "" }),
@@ -39,22 +49,21 @@ export type CaseDetails = z.infer<typeof DetailsSchema>;
 export const emptyDetails = (): CaseDetails => ({
   titleLead: "",
   titleRest: "",
-  meta: [
-    { label: "Client", value: "" },
-    { label: "Territoire", value: "" },
-    { label: "Expertises", value: "" },
-    { label: "Période", value: "" },
-  ],
+  description: "",
+  meta: [],
   hero: { alt: "", caption: "", stat: "", statText: "" },
   thumb: "",
   context: "",
   stake: "",
+  stakeText: "",
   answerLead: "",
   answerHighlight: "",
+  answerText: "",
   levers: [{ title: "", text: "" }],
   gallery: [],
-  resultsTitle: "Ce que ça a produit.",
+  resultsTitle: "Le résultat",
   resultsNote: "",
+  resultsText: "",
   results: [{ value: "", label: "", note: "" }],
   highlight: { strong: "", text: "" },
   quote: { text: "", name: "", role: "", avatar: "" },
@@ -101,8 +110,9 @@ export function caseCard(
     client: row.client || "",
     title,
     tags,
-    stat: d.hero.stat,
-    statText: d.hero.statText,
+    // chiffre clé retiré de l’admin : plus affiché sur les cartes
+    stat: "",
+    statText: "",
     image: d.thumb || row.coverUrl || "",
     pill: [row.sector, row.location].filter(Boolean).join(" · "),
     sector: row.sector || "",
