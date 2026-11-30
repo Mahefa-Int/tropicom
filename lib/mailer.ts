@@ -43,7 +43,8 @@ export async function sendMail({ to, subject, text, replyTo, ics }: Mail) {
   if (!mailReady()) return false;
   try {
     await getTransport().sendMail({
-      from: process.env.MAIL_FROM || `Tropi'Com <${process.env.SMTP_USER}>`,
+      // sans MAIL_FROM ni compte SMTP (envoi par le serveur) : l'adresse du serveur, ajoutée par sendmail
+      from: process.env.MAIL_FROM || (process.env.SMTP_USER ? `Tropi'Com <${process.env.SMTP_USER}>` : undefined),
       to,
       subject,
       text,

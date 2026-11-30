@@ -5,7 +5,7 @@ import Trust from "@/components/Trust";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
 import Proof from "@/components/Proof";
-import CaseStack from "@/components/CaseStack";
+import GalleryCases from "@/components/GalleryCases";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Why from "@/components/Why";
 import Destinations from "@/components/Destinations";
@@ -16,6 +16,13 @@ import Faq from "@/components/Faq";
 import ContactCta from "@/components/ContactCta";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
+
+/** « Ce que ça change, concrètement. » : les études de cas de la galerie horizontale */
+const HOME_CASES = [
+  { href: "/realisations", client: "Grand Hotel Diego", image: "/images/cas/plein/grand-hotel-diego.webp", imageSm: "/images/cas/plein/grand-hotel-diego-sm.webp" },
+  { href: "/realisations", client: "Echoes of the Forest", image: "/images/cas/plein/echoes-of-the-forest.webp", imageSm: "/images/cas/plein/echoes-of-the-forest-sm.webp" },
+  { href: "/realisations", client: "Calumma Travel Madagascar", image: "/images/cas/plein/calumma-travel-madagascar.webp", imageSm: "/images/cas/plein/calumma-travel-madagascar-sm.webp" },
+];
 
 /** données structurées (Google) : l'agence, ses coordonnées et sa page Facebook */
 const SITE_URL = process.env.SITE_URL || "https://www.tropicomagency.com";
@@ -45,9 +52,9 @@ export default function Home() {
         <Hero />
         <Intro />
         <Trust />
-        {/* « Ce que ça change, concrètement. » : titre + les études de cas empilées */}
+        {/* « Ce que ça change, concrètement. » : titre + galerie horizontale des études de cas */}
         <Proof />
-        <CaseStack />
+        <GalleryCases cases={HOME_CASES} intro={false} outro={false} full />
         <Services />
         <Stats />
         <TestimonialsSection />
