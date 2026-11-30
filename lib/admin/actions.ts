@@ -251,9 +251,13 @@ export async function saveCaseStudy(_: FormState, form: FormData): Promise<FormS
   return { ok: "Réalisation enregistrée." };
 }
 
+/** suppression définitive : seulement une réalisation en brouillon (la dépublier d'abord) */
 export async function deleteCaseStudy(id: number) {
   await requireUser();
-  await db.delete(schema.caseStudies).where(eq(schema.caseStudies.id, id));
+  const [row] = await db.select({ status: schema.caseStudies.status }).from(schema.caseStudies).where(eq(schema.caseStudies.id, id)).limit(1);
+  if (!row) redirect("/admin/realisations");
+  if (row.status !== "draft") return { error: "Passez d'abord la réalisation en brouillon pour pouvoir la supprimer." };
+  await db.delete(schema.caseStudies).where(and(eq(schema.caseStudies.id, id), eq(schema.caseStudies.status, "draft")));
   revalidatePath("/admin/realisations");
   revalidatePath("/realisations/[slug]", "page");
   redirect("/admin/realisations");

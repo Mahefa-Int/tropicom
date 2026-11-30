@@ -24,9 +24,15 @@ export default async function EditCase({ params, searchParams }: { params: Promi
   return (
     <>
       <PageHead title={item.client || item.title} crumb={{ href: "/admin/realisations", label: "Réalisations" }}>
-        <ConfirmButton action={deleteCaseStudy.bind(null, item.id)} confirm="Supprimer définitivement cette réalisation ?" className="adm-btn adm-btn--danger" label="Supprimer">
-          {Icons.trash}
-        </ConfirmButton>
+        {item.status === "draft" ? (
+          <ConfirmButton action={deleteCaseStudy.bind(null, item.id)} confirm="Supprimer définitivement cette réalisation ?" className="adm-btn adm-btn--danger" label="Supprimer">
+            {Icons.trash}
+          </ConfirmButton>
+        ) : (
+          <button type="button" className="adm-btn adm-btn--danger" disabled aria-label="Supprimer : passez d'abord en brouillon" title="Passez d'abord en brouillon pour supprimer" data-tip="Passez d'abord en brouillon">
+            {Icons.trash}
+          </button>
+        )}
       </PageHead>
       <CaseForm item={item} others={others} created={!!cree} />
     </>

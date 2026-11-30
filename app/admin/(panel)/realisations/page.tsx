@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/admin/dal";
 import { formatDate } from "@/lib/admin/util";
 import { Empty, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
+import ConfirmButton from "@/components/admin/ConfirmButton";
+import { deleteCaseStudy } from "@/lib/admin/actions";
 
 export const metadata = { title: "Réalisations" };
 
@@ -52,6 +54,16 @@ export default async function CasesPage() {
                     <div className="adm-actions">
                       <a href={`/realisations/${c.slug}`} target="_blank" rel="noreferrer" className="adm-btn adm-btn--ghost adm-btn--sm">Voir</a>
                       <Link href={`/admin/realisations/${c.id}`} className="adm-btn adm-btn--sm">{Icons.edit}Modifier</Link>
+                      {/* suppression possible seulement en brouillon */}
+                      {c.status === "draft" ? (
+                        <ConfirmButton action={deleteCaseStudy.bind(null, c.id)} confirm={`Supprimer définitivement « ${c.client || c.title} » ?`} label="Supprimer">
+                          {Icons.trash}
+                        </ConfirmButton>
+                      ) : (
+                        <button type="button" className="adm-btn adm-btn--danger adm-btn--sm" disabled aria-label="Supprimer : passez d'abord en brouillon" title="Passez d'abord en brouillon pour supprimer" data-tip="Passez d'abord en brouillon">
+                          {Icons.trash}
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
