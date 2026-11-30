@@ -13,6 +13,7 @@ import type { CaseCard } from "@/lib/cases";
  *   1er temps du défilement : les cartes (400 × 500) grandissent (72 % de la largeur, 80 % de la hauteur) ;
  *   2e temps : elles défilent, de la première à la dernière.
  * Page Essai : avec titre et bouton, cartes 400 × 500.
+ * Au survol d'une carte (souris), la bulle rose « Voir le projet » suit le pointeur et remplace le curseur (comme l'ancien paquet de cartes).
  */
 const HUES = ["var(--jaune-dore)", "var(--bleu-ca)", "var(--rose-magenta)"];
 
@@ -68,6 +69,17 @@ export default function GalleryCases({ cases, intro = true, outro = true, full =
     root.style.setProperty("--x", `${x.toFixed(1)}px`);
     root.style.setProperty("--t", t.toFixed(3));
   };
+  // bulle « Voir le projet » : suit la souris (avec un léger retard) au survol d'une carte
+  const [hover, setHover] = useState(false);
+  const curX = useSpring(0, { stiffness: 500, damping: 40, mass: 0.5 });
+  const curY = useSpring(0, { stiffness: 500, damping: 40, mass: 0.5 });
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    curX.set(e.clientX - r.left);
+    curY.set(e.clientY - r.top);
+  };
+
   // suivi amorti : la galerie rattrape le défilement en douceur au lieu de le suivre au pixel près
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6, restDelta: 0.0005 });
   useMotionValueEvent(smooth, "change", paint);
@@ -97,13 +109,15 @@ export default function GalleryCases({ cases, intro = true, outro = true, full =
       )}
 
       <div ref={containerRef} className="gc-scroll">
-        <div className="gc-sticky">
+        <div className={"gc-sticky" + (hover ? " is-hover" : "")} onPointerMove={onMove}>
           <motion.div ref={galleryRef} className="gc-row" style={full ? undefined : { transform }}>
             {cases.map((c, i) => (
               <a
                 key={i}
                 href={c.href}
                 className="gc-item"
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
                 style={
                   {
                     "--hue": HUES[i % HUES.length],
@@ -117,6 +131,14 @@ export default function GalleryCases({ cases, intro = true, outro = true, full =
                 </span>
               </a>
             ))}
+          </motion.div>
+          <motion.div className="gc-cursor" style={{ x: curX, y: curY }} aria-hidden="true">
+            <span>
+              Voir le projet
+              <svg viewBox="0 0 12 12" width="12" height="12">
+                <path d="M2 1l9 5-4 1-2 4z" fill="currentColor" />
+              </svg>
+            </span>
           </motion.div>
         </div>
       </div>

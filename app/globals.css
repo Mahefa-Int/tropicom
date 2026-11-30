@@ -8557,6 +8557,12 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
   .gc--full .gc-item { background-image: var(--img-sm); }
   .gc--full .gc-content { left: 20px; right: 20px; bottom: calc(24px + 16px * var(--t)); }
 }
+/* bulle rose « Voir le projet » qui suit la souris au survol d'une carte (reprise de l'ancien paquet de cartes) */
+.gc-sticky.is-hover .gc-item { cursor: none; }
+.gc-cursor { position: absolute; left: 0; top: 0; z-index: 30; width: 0; height: 0; pointer-events: none; }
+.gc-cursor span { position: absolute; left: -40px; top: -40px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 80px; height: 80px; padding: 0 14px; border-radius: 50%; background: var(--rose-magenta); color: #fff; font-size: 10px; font-weight: 600; line-height: 1.2; letter-spacing: 0.06em; text-align: center; text-transform: uppercase; box-shadow: 0 10px 30px -10px rgb(222 11 125 / 0.7); transform: scale(0); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.gc-sticky.is-hover .gc-cursor span { transform: scale(1); }
+@media (hover: none) { .gc-cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .gc-row { transform: none !important; }
   .gc-scroll { height: auto; }
