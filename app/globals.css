@@ -8533,7 +8533,6 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
 .gc-item { position: relative; flex-shrink: 0; width: 400px; height: 500px; overflow: hidden; border-radius: 12px; background-image: var(--img); background-size: cover; background-position: center; color: var(--white); text-decoration: none; }
 .gc-item::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, var(--hue)); mix-blend-mode: multiply; }
 .gc-content { position: absolute; left: 30px; bottom: 30px; z-index: 1; display: flex; flex-direction: column; }
-.gc-num { display: block; margin-bottom: 8px; color: var(--hue); font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
 .gc-name { margin: 0; font-size: 28px; font-weight: 600; color: var(--white); }
 .gc-outro { display: grid; place-items: center; height: 60vh; }
 .gc-all { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; color: var(--white); font-size: 15px; text-decoration: none; transition: border-color 0.3s, color 0.3s; }

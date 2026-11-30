@@ -8,7 +8,7 @@ import type { CaseCard } from "@/lib/cases";
  * Galerie horizontale des études de cas (« Scroll Horizontal Gallery », reprise fidèlement).
  * Une zone de 300vh ; dedans, une bande épinglée (sticky) de la largeur d'une carte, centrée.
  * En descendant, la rangée glisse de la première carte centrée à la dernière carte centrée (useScroll / useTransform).
- * Cartes 400 × 500 (280 × 350 sur mobile), bas teinté à la couleur de la charte (multiply), numéro et nom.
+ * Cartes 400 × 500 (280 × 350 sur mobile), bas teinté à la couleur de la charte (multiply), nom du client.
  * Accueil : sous « Ce que ça change, concrètement. », sans titre ni bouton (intro / outro à false), en mode « full » :
  *   1er temps du défilement : les cartes (400 × 500) grandissent (72 % de la largeur, 80 % de la hauteur) ;
  *   2e temps : elles défilent, de la première à la dernière.
@@ -113,7 +113,6 @@ export default function GalleryCases({ cases, intro = true, outro = true, full =
                 }
               >
                 <span className="gc-content">
-                  <span className="gc-num">{String(i + 1).padStart(2, "0")}</span>
                   <span className="gc-name">{c.client}</span>
                 </span>
               </a>
