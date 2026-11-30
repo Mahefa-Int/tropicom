@@ -1,13 +1,15 @@
 "use server";
 
 /**
- * Formulaire de la page Contact : enregistre la demande dans la table `messages` (admin → Messages).
+ * Formulaire de la page Contact : enregistre la demande dans la table `messages` (admin → Messages)
+ * et prévient l'équipe par e-mail (adresse MAIL_TEAM, si l'envoi est configuré : voir lib/mailer.ts).
  * Action publique : validation stricte, champ piège anti-robots et limite d'envois par adresse IP.
  */
 import { headers } from "next/headers";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { BUDGETS, PRIORITIES, SERVICES } from "@/lib/contact";
+import { sendMail, teamEmail } from "@/lib/mailer";
 
 export type ContactState = { ok?: boolean; error?: string; fields?: Record<string, string> };
 
@@ -67,5 +69,22 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
   }
 
   sent.set(ip, { n: (s && s.until > Date.now() ? s.n : 0) + 1, until: Date.now() + 10 * 60 * 1000 });
+
+  // avis à l'équipe (sans effet si l'envoi n'est pas configuré ; « Répondre » écrit directement au visiteur)
+  await sendMail({
+    to: teamEmail(),
+    replyTo: d.email,
+    subject: `Nouveau message : ${d.name}${d.project ? ` · ${d.project}` : ""}`,
+    text: [
+      `Nom : ${d.name}`,
+      `E-mail : ${d.email}`,
+      `Téléphone / WhatsApp : ${d.phone || "—"}`,
+      `Projet / établissement : ${d.project || "—"}`,
+      "",
+      body,
+      "",
+      "Message enregistré aussi dans l'admin → Messages.",
+    ].join("\n"),
+  });
   return { ok: true };
 }

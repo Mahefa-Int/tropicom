@@ -8,15 +8,22 @@ import nodemailer, { type Transporter } from "nodemailer";
  * Variables d'environnement :
  *   SMTP_HOST, SMTP_PORT (465 ou 587), SMTP_USER, SMTP_PASS
  *   MAIL_FROM  expéditeur affiché, ex. « Tropi'Com <admin@tropicomagency.com> » (par défaut SMTP_USER)
- *   MAIL_TEAM  adresse qui reçoit les nouveaux rendez-vous (par défaut admin@tropicomagency.com)
+ *   MAIL_TEAM  adresse qui reçoit les nouveaux rendez-vous et messages (par défaut admin@tropicomagency.com)
+ *   MAIL_TRANSPORT=sendmail  sans compte SMTP : envoi par le serveur lui-même (/usr/sbin/sendmail chez PlanetHoster).
+ *              Pour des tests : ces e-mails risquent d'arriver en spam. Mettre MAIL_FROM.
  * Avec Google Workspace : SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER=admin@tropicomagency.com,
  * SMTP_PASS = « mot de passe d'application » du compte Google (Sécurité → Validation en deux étapes → Mots de passe des applications).
  */
-export const mailReady = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+const smtpReady = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+const useSendmail = () => !smtpReady() && process.env.MAIL_TRANSPORT === "sendmail";
+export const mailReady = () => smtpReady() || useSendmail();
 export const teamEmail = () => process.env.MAIL_TEAM || "admin@tropicomagency.com";
 
 let transport: Transporter | undefined;
 function getTransport() {
+  if (!transport && useSendmail()) {
+    transport = nodemailer.createTransport({ sendmail: true, newline: "unix", path: "/usr/sbin/sendmail" });
+  }
   if (!transport) {
     const port = Number(process.env.SMTP_PORT || 465);
     transport = nodemailer.createTransport({
