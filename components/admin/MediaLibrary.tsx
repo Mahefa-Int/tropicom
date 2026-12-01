@@ -167,6 +167,8 @@ function Detail({ m, onClose }: { m: Item; onClose: () => void }) {
 /** médiathèque : grille d'images ; un clic ouvre le détail (optimisation, textes, ouverture, suppression) */
 export default function MediaLibrary({ items }: { items: Item[] }) {
   const [openId, setOpenId] = useState<number | null>(null);
+  const [gone, setGone] = useState<number[]>([]);
+  const [, startDel] = useTransition();
   const open = items.find((m) => m.id === openId);
 
   if (!items.length)
@@ -180,12 +182,27 @@ export default function MediaLibrary({ items }: { items: Item[] }) {
   return (
     <>
       <div className="adm-media">
-        {items.map((m) => (
-          <button key={m.id} type="button" className="adm-tile" onClick={() => setOpenId(m.id)} aria-label={`Ouvrir ${m.originalName ?? "l'image"}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.url} alt={m.alt ?? ""} loading="lazy" />
-            {needsOptim(m) && <span className="adm-tile-flag">À optimiser · {ko(m.size)}</span>}
-          </button>
+        {items.filter((m) => !gone.includes(m.id)).map((m) => (
+          <div key={m.id} className="adm-tile-wrap">
+            <button type="button" className="adm-tile" onClick={() => setOpenId(m.id)} aria-label={`Ouvrir ${m.originalName ?? "l'image"}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={m.url} alt={m.alt ?? ""} loading="lazy" />
+              {needsOptim(m) && <span className="adm-tile-flag">À optimiser · {ko(m.size)}</span>}
+            </button>
+            <button
+              type="button"
+              className="adm-tile-del"
+              aria-label="Supprimer l'image"
+              title="Supprimer"
+              onClick={() => {
+                if (!window.confirm("Supprimer cette image ? Elle disparaîtra aussi des contenus qui l'utilisent.")) return;
+                setGone((g) => [...g, m.id]);
+                startDel(() => deleteMedia(m.id));
+              }}
+            >
+              {Icons.trash}
+            </button>
+          </div>
         ))}
       </div>
       {open && <Detail key={open.id} m={open} onClose={() => setOpenId(null)} />}
