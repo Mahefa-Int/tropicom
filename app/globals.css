@@ -7556,7 +7556,7 @@ a {
 /* --- verbatim --- */
 
 /* --- appel à l'action · projet suivant (hauteur 480) --- */
-.cs-end { display: grid; grid-template-columns: calc(952 * var(--g)) calc(440 * var(--g)); gap: calc(16 * var(--g)); margin: calc(40.5 * var(--g)) calc(16 * var(--g)) 0; min-height: calc(479.8 * var(--g)); }
+.cs-end { display: grid; grid-template-columns: calc(952 * var(--g)) calc(440 * var(--g)); gap: calc(16 * var(--g)); margin: calc(128 * var(--g)) calc(16 * var(--g)) 0; min-height: calc(479.8 * var(--g)); }
 /* chiffres et pastilles : jamais coupés ; légende trop longue : points de suspension */
 .cs-cta { position: relative; padding: calc(45.2 * var(--g)) calc(48 * var(--g)) 0; border-radius: calc(32 * var(--g)); background: var(--cs-grey); color: var(--black); overflow: hidden; }
 .cs-cta h2 { font-size: calc(80 * var(--g)); font-weight: 500; line-height: 1; }
@@ -7618,7 +7618,7 @@ a {
   .cs-row { gap: 16px; }
   .cs-row { flex-direction: column; }
   .cs-row .cs-shot, .cs-row.is-solo .cs-shot { flex: none; width: 100%; }
-  .cs-end { grid-template-columns: 1fr; height: auto; margin: 32px 16px 0; }
+  .cs-end { grid-template-columns: 1fr; height: auto; margin: 64px 16px 0; }
   .cs-cta { min-height: 340px; padding: 32px 24px 0; }
   .cs-cta h2 { font-size: 44px; line-height: 1; white-space: normal; }
   .cs-cta p { font-size: 22px; }
