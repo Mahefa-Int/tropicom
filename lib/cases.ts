@@ -96,7 +96,7 @@ export type CaseData = {
 };
 
 /** carte d'une réalisation (page Réalisations et « Projet suivant ») : construite à partir de son contenu, sans saisie en double */
-export type CaseCard = { href: string; client: string; title: string; tags: string; stat: string; statText: string; image: string; pill: string; sector: string; location: string };
+export type CaseCard = { href: string; client: string; title: string; excerpt: string; tags: string; stat: string; statText: string; image: string; pill: string; sector: string; location: string };
 
 export function caseCard(
   row: { slug: string; client: string | null; title: string; coverUrl: string | null; sector: string | null; location: string | null },
@@ -109,6 +109,8 @@ export function caseCard(
     href: `/realisations/${row.slug}`,
     client: row.client || "",
     title,
+    // extrait de la description (texte simple, sans **gras**) ; la carte le coupe à 2 lignes
+    excerpt: d.description.replace(/\*\*/g, "").replace(/\s+/g, " ").trim(),
     tags,
     // chiffre clé retiré de l’admin : plus affiché sur les cartes
     stat: "",

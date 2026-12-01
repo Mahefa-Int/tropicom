@@ -44,7 +44,7 @@ export default function RealisationsTable({ cards }: { cards: CaseCard[] }) {
               </span>
               <span className="rtb-body">
                 <span className="rtb-client">{c.client}</span>
-                <span className="rtb-promise">{c.title}</span>
+                <span className="rtb-promise">{c.excerpt || c.title}</span>
               </span>
             </a>
           </li>

@@ -344,3 +344,6 @@
 .adm-picker-empty { grid-column: 1 / -1; margin: 0; padding: 30px 0; color: var(--a-muted); text-align: center; }
 @media (max-width: 800px) { .adm-picker-grid { grid-template-columns: repeat(3, 1fr); } }
 .adm-image-tools { flex-wrap: wrap; }
+
+/* chargement d’une page de l’admin (app/admin/(panel)/loading.tsx) */
+.adm-loading { margin: 0; padding: 8px 0; color: var(--a-muted); font-size: 14px; }
