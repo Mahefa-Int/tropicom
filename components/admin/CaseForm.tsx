@@ -5,6 +5,7 @@ import { saveCaseStudy } from "@/lib/admin/actions";
 import { slugify } from "@/lib/admin/util";
 import { emptyDetails, parseDetails, type CaseDetails } from "@/lib/cases";
 import type { CaseStudy } from "@/lib/db/schema";
+import GalleryField from "./GalleryField";
 import ImageField from "./ImageField";
 
 /**
@@ -135,7 +136,7 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
             />
             <small>Affiché dans le fil d’Ariane et sur la carte « Projet suivant ».</small>
           </div>
-          {Text({ label: "Titre · 1re ligne (en jaune)", value: d.titleLead, onChange: (v) => set("titleLead", v), ph: "ex. Grand Hôtel Diego :" })}
+          {Text({ label: "Titre · début (en jaune)", value: d.titleLead, onChange: (v) => set("titleLead", v), ph: "ex. Grand Hôtel Diego :" })}
           {Area({ label: "Titre · suite (en blanc)", value: d.titleRest, onChange: (v) => set("titleRest", v), rows: 2, ph: "reprendre la main sur la\nréservation directe." })}
           {Area({ label: "Description (à droite du titre)", value: d.description, onChange: (v) => set("description", v), rows: 4, ph: "Quelques phrases pour présenter le projet." })}
         </Card>
@@ -184,23 +185,8 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
           </div>
         </Card>
 
-        <Card title="Visuels" text="Grandes images pleine largeur après « Notre approche », dans l’ordre de la liste. Leur hauteur suit leur format.">
-          {List({
-            field: "gallery",
-            items: d.gallery,
-            blank: { src: "", alt: "" },
-            add: "Ajouter un visuel",
-            max: 12,
-            render: (g, upd) => (
-              <div className="adm-row adm-row--media">
-                <ImageField initial={g.src} label="Image" hint="" onChange={(url, w, h) => upd({ src: url, w, h })} />
-                <div className="adm-field">
-                  <label>Description (accessibilité)</label>
-                  <textarea className="adm-textarea" rows={3} value={g.alt} onChange={(e) => upd({ alt: e.target.value })} placeholder="ex. Publications réseaux sociaux et kakémonos" style={{ minHeight: 90 }} />
-                </div>
-              </div>
-            ),
-          })}
+        <Card title="Visuels" text="Galerie après « Notre approche » : sur la page, les images sont rangées par lignes de 2 ou 3, à la même hauteur, sans être recadrées.">
+          <GalleryField items={d.gallery} onChange={(next) => set("gallery", next)} newKey={() => ++k.current} />
         </Card>
 
         <Card n="04" title="Le résultat" text="Texte après les axes de « Notre approche ». Laisser vide pour masquer la section.">

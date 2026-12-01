@@ -172,14 +172,25 @@ export default function CaseStudy({ data }: { data: CaseData }) {
           <span aria-current="page">{data.name}</span>
         </nav>
         <h1 className="cs-title">
-          <span className="cs-l">
-            <span className="cs-gold">{d.titleLead}</span>
-          </span>
-          {splitLines(d.titleRest).map((l, i) => (
-            <span className="cs-l" key={i}>
-              <span>{l}</span>
-            </span>
-          ))}
+          {/* le début en jaune et la suite s'enchaînent sur la même ligne (pas de retour à la ligne forcé après le jaune) */}
+          {(() => {
+            const [first = "", ...more] = splitLines(d.titleRest);
+            return (
+              <>
+                <span className="cs-l">
+                  <span>
+                    <span className="cs-gold">{d.titleLead}</span>
+                    {first && " " + first}
+                  </span>
+                </span>
+                {more.map((l, i) => (
+                  <span className="cs-l" key={i}>
+                    <span>{l}</span>
+                  </span>
+                ))}
+              </>
+            );
+          })()}
         </h1>
         {has(d.description) && <p className="cs-desc">{d.description}</p>}
       </header>
@@ -254,7 +265,7 @@ export default function CaseStudy({ data }: { data: CaseData }) {
               {row.map(({ g, ar }, i) => (
                 <figure key={i} className="cs-shot" data-reveal style={{ "--ar": ar } as React.CSSProperties}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+                  <img src={g.src} alt={g.alt || data.name} width={g.w} height={g.h} loading="lazy" />
                 </figure>
               ))}
             </div>
