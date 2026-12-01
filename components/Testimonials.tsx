@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
-import CtaIcon from "./CtaIcon";
 
 /**
  * « Nos clients en parlent » — avis clients (après les 5 temps).
@@ -244,8 +243,8 @@ export default function Testimonials({ reviews = FALLBACK_REVIEWS, summary }: { 
           ))}
         </ul>
       </div>
-      {/* sous les avis : note Google (lien vers la fiche) + bouton « Laisser un avis » */}
-      {summary && (summary.total > 0 || summary.writeUrl) && (
+      {/* sous les avis : note Google (lien vers la fiche) ; plus de bouton « Laisser un avis » */}
+      {summary && summary.total > 0 && (
         <div className="tm-gbar">
           {summary.total > 0 && (
             <a className="tm-gscore" href={summary.url} target="_blank" rel="noopener" aria-label={`Note Google : ${summary.rating} sur 5, ${summary.total} avis. Voir tous nos avis sur Google`}>
@@ -260,12 +259,6 @@ export default function Testimonials({ reviews = FALLBACK_REVIEWS, summary }: { 
               <span>
                 {summary.total} avis Google <u>Voir tous les avis</u>
               </span>
-            </a>
-          )}
-          {summary.writeUrl && (
-            <a className="cta tm-write" href={summary.writeUrl} target="_blank" rel="noopener">
-              <CtaIcon />
-              <span className="cta-label">Laisser un avis</span>
             </a>
           )}
         </div>
