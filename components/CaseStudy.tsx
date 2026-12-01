@@ -136,6 +136,26 @@ export default function CaseStudy({ data }: { data: CaseData }) {
 
   const levers = d.levers.filter((l) => has(l.title) || has(l.text));
   const gallery = d.gallery.filter((g) => g.src);
+  const ratio = (g: { w?: number; h?: number }) => (g.w && g.h ? g.w / g.h : 0);
+  // lignes justifiées : 2 ou 3 visuels par ligne, à la même hauteur, qui remplissent la largeur (images entières).
+  // Une ligne se ferme quand la somme des formes (largeur / hauteur) atteint ROW_FILL, ou à 3 visuels ;
+  // un visuel resté seul à la fin rejoint la ligne d'avant s'il y a de la place, sinon il est affiché en grand.
+  const ROW_FILL = 2.4;
+  const rows: { g: (typeof gallery)[number]; ar: number }[][] = [];
+  let cur: (typeof rows)[number] = [];
+  for (const g of gallery) {
+    cur.push({ g, ar: ratio(g) || 1.25 });
+    if (cur.length === 3 || cur.reduce((n, x) => n + x.ar, 0) >= ROW_FILL) { rows.push(cur); cur = []; }
+  }
+  if (cur.length) {
+    const prev = rows[rows.length - 1];
+    if (cur.length === 1 && prev && prev.length < 3) prev.push(cur[0]);
+    else {
+      // ligne d'avant pleine (3) : elle prête son dernier visuel pour finir sur deux lignes de 2
+      if (cur.length === 1 && prev && prev.length === 3) cur.unshift(prev.pop()!);
+      rows.push(cur);
+    }
+  }
 
   return (
     <article className="cs">
@@ -229,11 +249,15 @@ export default function CaseStudy({ data }: { data: CaseData }) {
       {/* ---------- visuels ---------- */}
       {gallery.length > 0 && (
         <div className="cs-gallery">
-          {gallery.map((g, i) => (
-            <figure key={i} className="cs-shot" data-reveal style={g.w && g.h ? { aspectRatio: `${g.w} / ${g.h}` } : undefined}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
-            </figure>
+          {rows.map((row, r) => (
+            <div key={r} className={"cs-row" + (row.length === 1 ? " is-solo" : "")}>
+              {row.map(({ g, ar }, i) => (
+                <figure key={i} className="cs-shot" data-reveal style={{ "--ar": ar } as React.CSSProperties}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
       )}
