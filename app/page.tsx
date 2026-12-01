@@ -16,9 +16,37 @@ import Faq from "@/components/Faq";
 import ContactCta from "@/components/ContactCta";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
+import { asc, eq } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
+import { parseDetails } from "@/lib/cases";
 
-/** « Ce que ça change, concrètement. » : les études de cas de la galerie horizontale */
-const HOME_CASES = [
+/** « Ce que ça change, concrètement. » : 8 réalisations au plus dans la galerie horizontale,
+ *  les premières publiées dans l'ordre de la page Réalisations (admin → Réalisations). Grande photo = photo principale,
+ *  sur mobile = vignette. Relu à chaque enregistrement dans l'admin (revalidatePath). */
+const HOME_MAX = 8;
+async function homeCases() {
+  const rows = await db
+    .select()
+    .from(schema.caseStudies)
+    .where(eq(schema.caseStudies.status, "published"))
+    .orderBy(asc(schema.caseStudies.sortOrder), asc(schema.caseStudies.id))
+    .limit(HOME_MAX)
+    .catch((e) => {
+      console.error("Accueil : réalisations indisponibles", e);
+      return [];
+    });
+  const cases = rows
+    .map((r) => {
+      const d = parseDetails(r.details);
+      const image = r.coverUrl || d.thumb || "";
+      return { href: `/realisations/${r.slug}`, client: r.client || r.title, image, imageSm: d.thumb || image };
+    })
+    .filter((c) => c.image);
+  return cases.length ? cases : FALLBACK_CASES;
+}
+
+/** si aucune réalisation publiée (ou base indisponible) : les 3 exemples d'origine */
+const FALLBACK_CASES = [
   { href: "/realisations", client: "Grand Hotel Diego", image: "/images/cas/plein/grand-hotel-diego.webp", imageSm: "/images/cas/plein/grand-hotel-diego-sm.webp" },
   { href: "/realisations", client: "Echoes of the Forest", image: "/images/cas/plein/echoes-of-the-forest.webp", imageSm: "/images/cas/plein/echoes-of-the-forest-sm.webp" },
   { href: "/realisations", client: "Calumma Travel Madagascar", image: "/images/cas/plein/calumma-travel-madagascar.webp", imageSm: "/images/cas/plein/calumma-travel-madagascar-sm.webp" },
@@ -43,7 +71,8 @@ const JSON_LD = {
   sameAs: ["https://www.facebook.com/share/1DcJ6iKm27/?mibextid=wwXIfr"],
 };
 
-export default function Home() {
+export default async function Home() {
+  const cases = await homeCases();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
@@ -54,7 +83,7 @@ export default function Home() {
         <Trust />
         {/* « Ce que ça change, concrètement. » : titre + galerie horizontale des études de cas */}
         <Proof />
-        <GalleryCases cases={HOME_CASES} intro={false} outro={false} full />
+        <GalleryCases cases={cases} intro={false} outro={false} full />
         <Services />
         <Stats />
         <TestimonialsSection />

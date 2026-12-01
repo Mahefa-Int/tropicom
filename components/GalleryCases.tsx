@@ -95,7 +95,7 @@ export default function GalleryCases({ cases, intro = true, outro = true, full =
   if (!n) return null;
 
   return (
-    <div ref={rootRef} className={"gc" + (full ? " gc--full" : "")}>
+    <div ref={rootRef} className={"gc" + (full ? " gc--full" : "")} style={{ "--n": cases.length } as React.CSSProperties}>
       {intro && (
         <section className="gc-intro">
           <p className="gc-tag">

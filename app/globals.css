@@ -8557,7 +8557,8 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
 /* accueil : petites cartes au départ, qui grandissent jusqu'à presque tout l'écran sous le menu, puis défilent
    (--w, --h, --gap, --r, --x, --t : posées par components/GalleryCases.tsx ; --t = 0 petite → 1 plein écran) */
 .gc--full { --w: 400px; --h: 500px; --gap: 30px; --r: 12px; --x: 0px; --t: 0; }
-.gc--full .gc-scroll { height: 400vh; }
+/* longueur du défilement selon le nombre de cartes : 3 cartes = 400vh, 8 cartes = 900vh */
+.gc--full .gc-scroll { height: calc((var(--n, 3) + 1) * 100vh); }
 .gc--full .gc-sticky { top: var(--nav-h); width: 100%; height: calc(100vh - var(--nav-h)); overflow: hidden; }
 .gc--full .gc-row { gap: var(--gap); transform: translate3d(var(--x), 0, 0); }
 .gc--full .gc-item { width: var(--w); height: var(--h); border-radius: var(--r); }

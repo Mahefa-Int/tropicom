@@ -102,7 +102,7 @@ export default function CaseStudy({ data }: { data: CaseData }) {
   const show: Record<string, boolean> = {
     contexte: has(d.context),
     enjeu: has(d.stake) || has(d.stakeText),
-    reponse: has(d.answerLead) || has(d.answerHighlight) || has(d.answerText) || d.levers.some((l) => has(l.title)),
+    reponse: has(d.answerText) || d.levers.some((l) => has(l.title)),
     resultat: has(d.resultsText),
   };
   const sections = SECTIONS.filter((s) => show[s.id]);
@@ -238,11 +238,6 @@ export default function CaseStudy({ data }: { data: CaseData }) {
               <section id="cs-reponse" className="cs-sec cs-answer" data-reveal aria-labelledby="cs-answer-l">
                 <p className="cs-label" id="cs-answer-l">Notre approche</p>
                 {has(d.answerText) && <div className="cs-text">{paras(d.answerText)}</div>}
-                {(has(d.answerLead) || has(d.answerHighlight)) && (
-                  <p className="cs-answer-t">
-                    {d.answerLead} <em>{br(d.answerHighlight)}</em>
-                  </p>
-                )}
                 {levers.length > 0 && <Axes items={levers} />}
               </section>
             )}

@@ -164,10 +164,6 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
 
         <Card n="03" title="Notre approche">
           {Area({ label: "Texte", value: d.answerText, onChange: (v) => set("answerText", v), rows: 4, hint: PARAS, ph: "Pour répondre à ces objectifs, Tropi’Com a déployé…" })}
-          <div className="adm-row">
-            {Text({ label: "Phrase d’accroche facultative · début (en blanc)", value: d.answerLead, onChange: (v) => set("answerLead", v), ph: "ex. Une même logique :" })}
-            {Text({ label: "Phrase d’accroche · suite (en jaune)", value: d.answerHighlight, onChange: (v) => set("answerHighlight", v) })}
-          </div>
           <div className="adm-field">
             <label>Axes (sur le site, un clic sur le titre déplie sa description)</label>
             {List({
