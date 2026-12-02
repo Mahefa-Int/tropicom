@@ -1,6 +1,7 @@
 /**
  * « Ils nous ont fait confiance » : ruban + bande de logos qui défile en continu (pause au survol).
- * Logos : /images/confiance/*.webp (vignettes 128 × 128 générées depuis sources-images/partenaires).
+ * Logos : /images/confiance/logos/*.webp — détourés (fond transparent) depuis « Logo clients », 160 px de haut ;
+ * les logos blancs posés sur un fond de couleur ont pris la couleur de ce fond (lisibles sur le bandeau blanc).
  */
 const PARTNERS: [string, string][] = [
   ["Ministère du Tourisme et de l'Artisanat", "ministere-tourisme-artisanat"],
@@ -66,7 +67,7 @@ export default function Trust() {
             PARTNERS.map(([name, slug]) => (
               <li key={k + slug} aria-hidden={k === 1 || undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/confiance/${slug}.webp`} alt={k === 0 ? name : ""} width={64} height={64} loading="lazy" title={name} />
+                <img src={`/images/confiance/logos/${slug}.webp`} alt={k === 0 ? name : ""} height={64} loading="lazy" title={name} />
               </li>
             )),
           )}
