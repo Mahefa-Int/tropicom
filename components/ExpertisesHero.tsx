@@ -37,13 +37,13 @@ export default function ExpertisesHero() {
         <GlowField glows={GLOWS} breath={0.6} />
 
         <h1 className="exh-title" id="exh-title">
-          <span className="exh-l">Tout Ce Qui Se Passe</span>
-          <span className="exh-l">Entre Le Rêve D’un</span>
+          <span className="exh-l">Tout ce qui se passe</span>
+          <span className="exh-l">entre le rêve d’un</span>
           <span className="exh-l">
-            Voyageur <em>Et Sa</em>
+            voyageur <em>et sa</em>
           </span>
           <span className="exh-l">
-            <em>Réservation.</em>
+            <em>réservation.</em>
           </span>
         </h1>
 

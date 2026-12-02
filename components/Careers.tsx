@@ -165,9 +165,9 @@ export function CareersHero() {
         <span className="dot" aria-hidden="true"></span>Carrières
       </p>
       <h1 className="car-hero-title" id="car-title">
-        Faire Rayonner <br />
-        L&apos;Océan Indien, <br />
-        Depuis L&apos;Océan <br />
+        Faire rayonner <br />
+        l&apos;Océan Indien, <br />
+        depuis l&apos;Océan <br />
         Indien.
       </h1>
       <Place />

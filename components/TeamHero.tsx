@@ -148,9 +148,9 @@ export default function TeamHero() {
         <span className="dot" aria-hidden="true"></span>L&apos;équipe
       </p>
       <h1 className="tmh-title" id="tmh-title">
-        Des Spécialistes,{" "}
+        Des spécialistes,{" "}
         <br />
-        Pas Des Polyvalents.
+        pas des polyvalents.
       </h1>
       <p className="tmh-text">
         Stratégie, direction artistique, production, acquisition, technologie. Chaque projet est piloté{" "}

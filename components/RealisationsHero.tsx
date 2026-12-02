@@ -59,16 +59,16 @@ export default function RealisationsHero({ count = 8 }: { count?: number }) {
       </p>
       <h1 className="rlh-title" id="rlh-title">
         <span className="rlh-l">
-          <span>Nos Clients Ne Cherchaient</span>
+          <span>Nos clients ne cherchaient</span>
         </span>
         <span className="rlh-l">
           <span>
-            Pas Une Agence. <em>Ils</em>
+            pas une agence. <em>Ils</em>
           </span>
         </span>
         <span className="rlh-l">
           <span>
-            <em>Cherchaient Des Réservations.</em>
+            <em>cherchaient des réservations.</em>
           </span>
         </span>
       </h1>
