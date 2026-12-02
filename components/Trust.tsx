@@ -4,7 +4,15 @@
  * les logos blancs posés sur un fond de couleur ont pris la couleur de ce fond (lisibles sur le bandeau blanc).
  */
 const PARTNERS: [string, string][] = [
+  // mis en avant (en tête du bandeau)
+  ["Antsanitia Resort", "antsanitia-resort"],
+  ["Le Grand Hôtel", "le-grand-hotel"],
   ["Ministère du Tourisme et de l'Artisanat", "ministere-tourisme-artisanat"],
+  ["Jardin Maore", "jardin-maore"],
+  ["San Cristobal", "sc"],
+  ["Café du Musée", "cafe-du-musee"],
+  ["Calumma Travel DMC", "calumma-travel"],
+  // les autres
   ["Globatlas", "globatlas"],
   ["Aventour Madagascar", "aventour-madagascar"],
   ["L'Odyssée", "l-odyssee"],
@@ -16,9 +24,6 @@ const PARTNERS: [string, string][] = [
   ["Confédération du Tourisme de Madagascar", "confederation-tourisme-madagascar"],
   ["Mangoro Hotel", "mangoro-hotel"],
   ["Haody Madagascar", "haody-madagascar"],
-  ["Le Grand Hôtel", "le-grand-hotel"],
-  ["Antsanitia Resort", "antsanitia-resort"],
-  ["Jardin Maore", "jardin-maore"],
   ["Corail Noir", "corail-noir"],
   ["AREMEC", "aremec"],
   ["Dart Group", "dart-group"],
@@ -27,7 +32,6 @@ const PARTNERS: [string, string][] = [
   ["Institut d'Excellence Culinaire Guillaume Gomez", "institut-excellence-culinaire"],
   ["Le Dragon Rouge", "le-dragon-rouge"],
   ["Boba Bee", "boba-bee"],
-  ["Café du Musée", "cafe-du-musee"],
   ["Café-Bistro du Grand Soavina", "cafe-bistro-grand-soavina"],
   ["Le Boulanger", "le-boulanger"],
   ["Valahara Café", "valahara-cafe"],
@@ -44,9 +48,7 @@ const PARTNERS: [string, string][] = [
   ["GassyTour", "gassytour"],
   ["Rencontre avec Dago", "rencontre-avec-dago"],
   ["Dimitile Hôtel & Spa", "dimitile"],
-  ["SC", "sc"],
   ["Alizé Voyages", "alize-voyages"],
-  ["Calumma Travel", "calumma-travel"],
   ["Echoes of the Forest", "echoes-of-the-forest"],
   ["ARICS Tours", "arics-tours"],
 ];
