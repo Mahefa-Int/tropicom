@@ -23,8 +23,9 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
         <input id="name" name="name" className="adm-input" defaultValue={name} required />
       </div>
       <div className="adm-field">
-        <label htmlFor="email">E-mail de connexion</label>
-        <input id="email" name="email" type="email" className="adm-input" defaultValue={email} required />
+        <label htmlFor="email">Identifiant de connexion</label>
+        <input id="email" name="email" type="text" autoCapitalize="none" spellCheck={false} className="adm-input" defaultValue={email} required />
+        <small>Une adresse e-mail ou un nom simple, par exemple « admin ».</small>
       </div>
       <button type="submit" className="adm-btn adm-btn--primary" disabled={pending} style={{ alignSelf: "flex-start" }}>
         {pending ? "Enregistrement…" : "Enregistrer"}

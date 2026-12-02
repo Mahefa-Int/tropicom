@@ -41,7 +41,7 @@ export async function login(_: FormState, form: FormData): Promise<FormState> {
   const ok = !!user && user.active && (await verifyPassword(password, user.passwordHash));
   if (!ok) {
     attempts.set(key, { n: (a && a.until > Date.now() ? a.n : 0) + 1, until: Date.now() + 15 * 60 * 1000 });
-    return { error: "E-mail ou mot de passe incorrect.", fields: { email } };
+    return { error: "Identifiant ou mot de passe incorrect.", fields: { email } };
   }
   attempts.delete(key);
   await db.update(schema.users).set({ lastLoginAt: new Date() }).where(eq(schema.users.id, user.id));
@@ -513,13 +513,15 @@ export async function updateAccount(_: FormState, form: FormData): Promise<FormS
   const name = str(form, "name");
   const email = str(form, "email").toLowerCase();
   if (name.length < 2) return { error: "Nom requis." };
-  if (!z.email().safeParse(email).success) return { error: "E-mail invalide." };
+  // identifiant de connexion : une adresse e-mail ou un nom simple (ex. « admin »)
+  const plainId = /^[a-z0-9][a-z0-9._-]{2,59}$/.test(email);
+  if (!plainId && !z.email().safeParse(email).success) return { error: "Identifiant invalide : une adresse e-mail, ou un nom de 3 à 60 caractères (lettres, chiffres, . _ -)." };
   const clash = await db
     .select({ id: schema.users.id })
     .from(schema.users)
     .where(and(eq(schema.users.email, email), ne(schema.users.id, me.id)))
     .limit(1);
-  if (clash.length) return { error: "Cet e-mail est déjà utilisé." };
+  if (clash.length) return { error: "Cet identifiant est déjà utilisé." };
   await db.update(schema.users).set({ name, email }).where(eq(schema.users.id, me.id));
   revalidatePath("/admin", "layout");
   return { ok: "Profil mis à jour." };
