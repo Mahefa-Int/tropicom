@@ -16,6 +16,35 @@ import Faq from "@/components/Faq";
 import ContactCta from "@/components/ContactCta";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
+import { asc, eq } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
+import { parseDetails } from "@/lib/cases";
+import { CARDS, type CaseCard } from "@/lib/case-stack";
+
+/** « Ce que ça change, concrètement. » : 8 réalisations publiées au plus (ordre de admin → Réalisations),
+ *  photo principale, halos de couleur de la maquette à tour de rôle ; relu à chaque enregistrement dans l'admin */
+const HOME_MAX = 8;
+async function homeCases(): Promise<CaseCard[] | undefined> {
+  const rows = await db
+    .select()
+    .from(schema.caseStudies)
+    .where(eq(schema.caseStudies.status, "published"))
+    .orderBy(asc(schema.caseStudies.sortOrder), asc(schema.caseStudies.id))
+    .limit(HOME_MAX)
+    .catch((e) => {
+      console.error("Accueil : réalisations indisponibles", e);
+      return [];
+    });
+  const cards = rows
+    .map((r) => {
+      const d = parseDetails(r.details);
+      return { title: (r.client || r.title).toUpperCase(), category: "Nos réalisations", image: r.coverUrl || d.thumb || "", href: `/realisations/${r.slug}` };
+    })
+    .filter((c) => c.image)
+    .map((c, i) => ({ ...c, glows: CARDS[i % CARDS.length].glows }));
+  // sans réalisation publiée : les 3 cartes de la maquette
+  return cards.length ? cards : undefined;
+}
 
 /** données structurées (Google) : l'agence, ses coordonnées et sa page Facebook */
 const SITE_URL = process.env.SITE_URL || "https://www.tropicomagency.com";
@@ -36,7 +65,8 @@ const JSON_LD = {
   sameAs: ["https://www.facebook.com/share/1DcJ6iKm27/?mibextid=wwXIfr"],
 };
 
-export default function Home() {
+export default async function Home() {
+  const cases = await homeCases();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
@@ -47,7 +77,7 @@ export default function Home() {
         <Trust />
         {/* « Ce que ça change, concrètement. » : titre + galerie horizontale des études de cas */}
         <Proof />
-        <CaseStack />
+        <CaseStack cards={cases} />
         <Services />
         <Stats />
         <TestimonialsSection />
