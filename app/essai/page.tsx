@@ -4,6 +4,8 @@ import RevealObserver from "@/components/RevealObserver";
 import HorizontalCases from "@/components/HorizontalCases";
 import GalleryCases from "@/components/GalleryCases";
 import AxesDemos from "@/components/AxesDemos";
+import Proof from "@/components/Proof";
+import CaseStack from "@/components/CaseStack";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { caseCard, parseDetails } from "@/lib/cases";
@@ -24,6 +26,11 @@ export default async function EssaiPage() {
   const cases = rows.map((r) => caseCard(r, parseDetails(r.details)));
   return (
     <>
+    <main className="essai">
+      <h1>Ancienne version : « Ce que ça change, concrètement. » en paquet de cartes (avant la galerie horizontale)</h1>
+    </main>
+    <Proof />
+    <CaseStack />
     <AxesDemos />
     <main className="essai">
       <h1>Essai : défilement horizontal des études de cas</h1>
