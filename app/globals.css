@@ -8648,6 +8648,19 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
   .trust-track img { height: 50px; max-width: 125px; }
 }
 
+/* ancienne version des logos (vignettes carrées), gardée pour /essai */
+.trust--carres { --tile: calc(112 * var(--k)); } /* même hauteur que la bande des logos détourés */
+.trust--carres .trust-strip { top: calc(152 * var(--k)); height: var(--tile); }
+.trust--carres .trust-track { animation-duration: calc(var(--n, 20) * 4.5s); }
+.trust--carres .trust-track li { display: block; width: var(--tile); height: var(--tile); padding: 0; }
+.trust--carres .trust-track img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 900px) {
+  .trust--carres { --tile: 88px; }
+  .trust--carres .trust-strip { height: var(--tile); }
+  .trust--carres .trust-track li { padding: 0; }
+  .trust--carres .trust-track img { height: 100%; max-width: none; }
+}
+
 /* --- sur-titres (pastille jaune + mot) --- */
 .proof-tag, .tm-tag, .why-tag, .faq-tag, .ctc-tag {
   font-weight: 600;

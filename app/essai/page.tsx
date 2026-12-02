@@ -5,6 +5,7 @@ import HorizontalCases from "@/components/HorizontalCases";
 import GalleryCases from "@/components/GalleryCases";
 import AxesDemos from "@/components/AxesDemos";
 import Proof from "@/components/Proof";
+import Trust from "@/components/Trust";
 import CaseStack from "@/components/CaseStack";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
@@ -26,6 +27,11 @@ export default async function EssaiPage() {
   const cases = rows.map((r) => caseCard(r, parseDetails(r.details)));
   return (
     <>
+    {/* « Ils nous ont fait confiance » : ancienne version (vignettes carrées), puis nouvelle (logos détourés) */}
+    <Trust variant="carres" />
+    <Trust />
+    {/* autres essais masqués pour le moment (display: none) */}
+    <div style={{ display: "none" }}>
     <main className="essai">
       <h1>Ancienne version : « Ce que ça change, concrètement. » en paquet de cartes (avant la galerie horizontale)</h1>
     </main>
@@ -44,6 +50,7 @@ export default async function EssaiPage() {
       <h1>Mis de côté : « Cinq temps. Zéro improvisation. » (retiré de l&apos;accueil)</h1>
     </main>
     <MethodBlock />
+    </div>
     <RevealObserver />
     </>
   );

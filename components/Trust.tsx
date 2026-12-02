@@ -51,9 +51,11 @@ const PARTNERS: [string, string][] = [
   ["ARICS Tours", "arics-tours"],
 ];
 
-export default function Trust() {
+/** variant « carres » : ancienne version (vignettes carrées 128 × 128 sur fond de couleur), gardée pour /essai */
+export default function Trust({ variant }: { variant?: "carres" } = {}) {
+  const squares = variant === "carres";
   return (
-    <section className="trust" id="references" data-reveal>
+    <section className={"trust" + (squares ? " trust--carres" : "")} id={squares ? undefined : "references"} data-reveal>
       {/* Image : /images/confiance-ruban.png */}
       <div className="trust-ribbon" aria-hidden="true"></div>
       <h2 className="trust-title">
@@ -67,7 +69,7 @@ export default function Trust() {
             PARTNERS.map(([name, slug]) => (
               <li key={k + slug} aria-hidden={k === 1 || undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/confiance/logos/${slug}.webp`} alt={k === 0 ? name : ""} height={64} loading="lazy" title={name} />
+                <img src={squares ? `/images/confiance/${slug}.webp` : `/images/confiance/logos/${slug}.webp`} alt={k === 0 ? name : ""} height={64} loading="lazy" title={name} />
               </li>
             )),
           )}
