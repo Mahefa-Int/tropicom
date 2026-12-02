@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/admin/util";
 import { Empty, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
 import ConfirmButton from "@/components/admin/ConfirmButton";
+import HomeToggle from "@/components/admin/HomeToggle";
 import { deleteCaseStudy, unpublishCaseStudy } from "@/lib/admin/actions";
 import { HOME_MAX, parseDetails } from "@/lib/cases";
 
@@ -54,7 +55,7 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
         </div>
         {onHome > HOME_MAX && (
           <p className="adm-alert adm-alert--error">
-            {onHome} réalisations publiées sont cochées « Afficher sur l&apos;accueil » : seules les {HOME_MAX} premières (ordre d&apos;affichage) y apparaissent.
+            {onHome} réalisations publiées sont cochées « Afficher sur l&apos;accueil » : seules les {HOME_MAX} premières (ordre d&apos;affichage) y apparaissent. Décochez-en {onHome - HOME_MAX} dans la colonne « Accueil ».
           </p>
         )}
         {items.length ? (
@@ -84,7 +85,9 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
                   </td>
                   <td>{c.sector ?? "—"}</td>
                   <td>{c.sortOrder}</td>
-                  <td>{parseDetails(c.details).home ? "Oui" : "—"}</td>
+                  <td>
+                    <HomeToggle id={c.id} on={parseDetails(c.details).home} name={c.client || c.title} />
+                  </td>
                   <td><StatusBadge status={c.status} /></td>
                   <td>{formatDate(c.updatedAt)}</td>
                   <td>

@@ -16,7 +16,7 @@ import { requireUser } from "./dal";
 import { createSession, deleteSession, deleteUserSessions } from "./session";
 import { hashPassword, passwordProblem, verifyPassword } from "./password";
 import { slugify, type FormState } from "./util";
-import { DetailsSchema, emptyDetails, fullTitle } from "@/lib/cases";
+import { DetailsSchema, HOME_MAX, emptyDetails, fullTitle, parseDetails } from "@/lib/cases";
 import { toOptimizedWebp, uploadDir } from "./images";
 import { REVIEW_KEYS } from "@/lib/reviews";
 
@@ -269,6 +269,22 @@ export async function unpublishCaseStudy(id: number) {
   await requireUser();
   await db.update(schema.caseStudies).set({ status: "draft" }).where(eq(schema.caseStudies.id, id));
   revalidatePath("/", "layout");
+}
+
+/** case « Accueil » de la liste : affiche / retire la réalisation du paquet de cartes de l'accueil (HOME_MAX au plus) */
+export async function setCaseHome(id: number, on: boolean): Promise<{ error?: string }> {
+  await requireUser();
+  const rows = await db.select({ id: schema.caseStudies.id, status: schema.caseStudies.status, details: schema.caseStudies.details }).from(schema.caseStudies);
+  const row = rows.find((r) => r.id === id);
+  if (!row) return { error: "Réalisation introuvable." };
+  if (on && row.status === "published") {
+    const n = rows.filter((r) => r.id !== id && r.status === "published" && parseDetails(r.details).home).length;
+    if (n >= HOME_MAX) return { error: `Déjà ${HOME_MAX} réalisations sur l'accueil : décochez-en une d'abord.` };
+  }
+  const d = parseDetails(row.details);
+  await db.update(schema.caseStudies).set({ details: JSON.stringify({ ...d, home: on }) }).where(eq(schema.caseStudies.id, id));
+  revalidatePath("/", "layout");
+  return {};
 }
 
 /* ------------------------------------------------------------------ messages */
