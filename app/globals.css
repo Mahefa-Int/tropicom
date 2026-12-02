@@ -8639,12 +8639,12 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
 
 /* --- « Ils nous ont fait confiance » : logos détourés, plus grands, chacun à sa largeur --- */
 .trust-strip { top: calc(152 * var(--k)); height: calc(112 * var(--k)); }
-.trust-track { animation-duration: calc(var(--n, 20) * 4.5s); }
-.trust-track li { display: flex; align-items: center; width: auto; height: 100%; padding: 0 calc(30 * var(--k)); }
+.trust-track { animation-duration: calc(var(--n, 20) * 5.5s); }
+.trust-track li { display: flex; align-items: center; width: auto; height: 100%; padding: 0 calc(54 * var(--k)); }
 .trust-track img { width: auto; height: calc(66 * var(--k)); max-width: calc(165 * var(--k)); object-fit: contain; } /* logos larges : bornés en largeur, pour un poids visuel proche des logos carrés */
 @media (max-width: 900px) {
   .trust-strip { height: 88px; }
-  .trust-track li { padding: 0 22px; }
+  .trust-track li { padding: 0 32px; }
   .trust-track img { height: 50px; max-width: 125px; }
 }
 
