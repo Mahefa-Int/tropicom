@@ -714,7 +714,7 @@ a {
   position: absolute;
   left: calc(64 * var(--u));
   top: calc(45.3 * var(--u));
-  font-size: calc(65 * var(--u));
+  font-size: calc(56 * var(--u));
   font-weight: 600;
   line-height: calc(60 * var(--u));
   letter-spacing: -0.04em;
@@ -725,6 +725,9 @@ a {
 .hero-title .line {
   display: block;
   overflow: hidden;
+  /* place pour les accents (Ê, É) au-dessus des capitales, sans changer l'interligne */
+  padding-top: 0.2em;
+  margin-top: -0.2em;
 }
 
 .hero-title .line > span {
@@ -739,6 +742,18 @@ a {
 
 .hero-title .line-muted {
   color: var(--gris);
+}
+
+/* Phrase sous le titre : « Nous faisons de vous le choix numéro 1 des voyageurs » */
+.hero-sub {
+  position: absolute;
+  left: calc(64 * var(--u));
+  top: calc(174 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: calc(40 * var(--u));
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  animation: fadeUp 0.9s 0.6s var(--ease) both;
 }
 
 @keyframes reveal {
@@ -944,6 +959,7 @@ a {
   }
 
   .hero-title,
+  .hero-sub,
   .hero-cta,
   .hero-text,
   .response-card,
@@ -954,8 +970,15 @@ a {
   }
 
   .hero-title {
-    font-size: 40px;
-    line-height: 38px;
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .hero-sub {
+    margin-top: 10px;
+    font-size: 26px;
+    line-height: 32px;
+    white-space: normal;
   }
 
   .hero-cta { margin-top: 36px; }

@@ -157,11 +157,14 @@ export default function Hero() {
         <span className="hero-ring" aria-hidden="true" ref={ringRef}></span>
 
         <h1 className="hero-title">
-          <span className="line"><span>Vos chambre</span></span>
-          <span className="line"><span>valent mieux q’une</span></span>
-          <span className="line line-muted"><span>commission</span></span>
-          <span className="line line-muted"><span>de 20%</span></span>
+          <span className="line"><span>Faire rêver.</span></span>
+          <span className="line"><span>Faire réserver.</span></span>
         </h1>
+        <p className="hero-sub">
+          Nous faisons de vous le choix
+          <br />
+          numéro 1 des voyageurs
+        </p>
 
         <a href="/contact" className="cta hero-cta">
           <CtaIcon />
