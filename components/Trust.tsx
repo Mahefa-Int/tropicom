@@ -71,7 +71,7 @@ export default function Trust({ variant }: { variant?: "carres" } = {}) {
             PARTNERS.map(([name, slug]) => (
               <li key={k + slug} aria-hidden={k === 1 || undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={squares ? `/images/confiance/${slug}.webp` : `/images/confiance/logos/${slug}.webp`} alt={k === 0 ? name : ""} height={64} loading="lazy" title={name} />
+                <img src={squares ? `/images/confiance/${slug}.webp` : `/images/confiance/logos/${slug}.webp`} alt={k === 0 ? name : ""} height={64} loading="eager" decoding="async" draggable={false} title={name} />
               </li>
             )),
           )}

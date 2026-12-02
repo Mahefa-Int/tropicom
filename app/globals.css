@@ -1299,7 +1299,8 @@ a {
 .trust-strip:hover .trust-track { animation-play-state: paused; }
 
 @keyframes trustScroll {
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @media (max-width: 900px) {
@@ -8639,7 +8640,8 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
 
 /* --- « Ils nous ont fait confiance » : logos détourés, plus grands, chacun à sa largeur --- */
 .trust-strip { top: calc(152 * var(--k)); height: calc(112 * var(--k)); }
-.trust-track { animation-duration: calc(var(--n, 20) * 5.5s); }
+.trust-track { animation-duration: calc(var(--n, 20) * 1.7s); /* plus rapide */
+  will-change: transform; backface-visibility: hidden; transform: translateZ(0); } /* une seule couche graphique : pas de clignotement */
 .trust-track li { display: flex; align-items: center; width: auto; height: 100%; padding: 0 calc(54 * var(--k)); }
 .trust-track img { width: auto; height: calc(66 * var(--k)); max-width: calc(165 * var(--k)); object-fit: contain; } /* logos larges : bornés en largeur, pour un poids visuel proche des logos carrés */
 @media (max-width: 900px) {
