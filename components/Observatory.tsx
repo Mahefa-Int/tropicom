@@ -53,8 +53,8 @@ export default function Observatory() {
       </div>
 
       <h2 className="obs-title" id="obs-title">
-        L&apos;OBSERVATOIRE DU DIGITAL <br />
-        TOURISTIQUE - OCÉAN INDIEN 2026.
+        L&apos;Observatoire du digital <br />
+        touristique - Océan Indien 2026.
       </h2>
       <p className="obs-text">
         Nous avons analysé la présence en ligne de [N] établissements haut de gamme de <br />

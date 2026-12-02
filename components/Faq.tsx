@@ -49,8 +49,8 @@ export default function Faq() {
         <span className="dot" aria-hidden="true"></span>FAQ
       </p>
       <h2 className="faq-title" id="faq-title">
-        ON RÉPOND À VOS <br />
-        QUESTIONS.
+        On répond à vos <br />
+        questions.
       </h2>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="faq-traits" src="/images/faq/graphic-point.webp" alt="" width={134} height={48} loading="lazy" />

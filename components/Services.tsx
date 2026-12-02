@@ -209,13 +209,8 @@ export default function Services() {
             directe.
           </p>
           <p className="svc-text">
-            Vous pouvez nous confier un chantier précis ou
-            <br />
-            l’ensemble du dispositif. Dans les deux cas, chaque
-            <br />
-            livrable est jugé sur ce qu’il rapporte, pas sur ce qu’il
-            <br />
-            coûte.
+            Vous pouvez nous confier un chantier précis ou l’ensemble du dispositif. Dans les deux cas, chaque livrable est
+            jugé sur ce qu’il rapporte, pas sur ce qu’il coûte.
           </p>
           <p className="svc-count" aria-hidden="true">
             <span className="cur">01</span>

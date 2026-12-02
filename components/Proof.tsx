@@ -3,8 +3,8 @@ export default function Proof() {
   return (
     <section className="proof" id="preuves" data-reveal>
       <h2 className="proof-title">
-        <span className="line"><span>CE QUE ÇA CHANGE,</span></span>
-        <span className="line line-muted"><span>CONCRÈTEMENT.</span></span>
+        <span className="line"><span>Ce que ça change,</span></span>
+        <span className="line line-muted"><span>concrètement.</span></span>
       </h2>
       <p className="proof-sub">Trois etablissements, trois points de départ, trois résultats mesurés sur douze mois.</p>
 

@@ -194,7 +194,7 @@ export default function Testimonials({ reviews = FALLBACK_REVIEWS, summary }: { 
     <section className="tm" id="temoignages" data-reveal aria-labelledby="tm-title" ref={sectionRef}>
       <h2 className="tm-title" id="tm-title">
         <span className="line">
-          <span>NOS CLIENTS EN PARLENT</span>
+          <span>Nos clients en parlent</span>
         </span>
       </h2>
       <p className="tm-tag">

@@ -53,7 +53,7 @@ const CARDS: Card[] = [
   {
     id: "international",
     tone: "teal",
-    title: ["ANCRÉS DANS L'OCÉAN", "INDIEN, CALIBRÉS POUR", "L'INTERNATIONAL."],
+    title: ["Ancrés dans l'Océan", "Indien, calibrés pour", "l'international."],
     pills: ["français", "anglais", "allemand", "italien"],
     text: "Nous produisons en français, anglais, allemand et italien, et nous ciblons vos marchés émetteurs réels: Europe, Afrique australe, Golfe, Inde, Asie.",
     panel: <Orbit />,
@@ -62,7 +62,7 @@ const CARDS: Card[] = [
   {
     id: "studio",
     tone: "magenta",
-    title: ["UN STUDIO INTÉGRÉ QUI SE", "DÉPLACE."],
+    title: ["Un studio intégré qui se", "déplace."],
     pills: ["Photo", "Vidéo", "Drone", "Montage"],
     text: "Photo, vidéo, drone, montage : nous venons chez vous. Pas de production sous-traitée à l’autre bout du monde par des gens qui n’ont jamais vu votre lumière du matin",
     // eslint-disable-next-line @next/next/no-img-element
@@ -72,7 +72,7 @@ const CARDS: Card[] = [
   {
     id: "techno",
     tone: "gray",
-    title: ["UNE BRIQUE", "TECHNOLOGIQUE", "PROPRIÉTAIRE."],
+    title: ["Une brique", "technologique", "propriétaire."],
     text: "Nos agents IA et nos automatisations sont conçus pour l’hôtellerie, connectés à vos outils existants : PMS, moteur de réservation, plateformes d’avis, WhatsApp.",
     panel: (
       // eslint-disable-next-line @next/next/no-img-element

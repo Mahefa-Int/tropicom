@@ -799,11 +799,11 @@ a {
 /* Paragraphe : DM Sans 14 / 20, taille optique 9 (comme Figma), en haut à droite (x 998) */
 .hero-text {
   position: absolute;
-  left: calc(100% - 442 * var(--u));
+  left: calc(100% - 516 * var(--u));
   top: calc(44 * var(--u));
-  font-size: calc(14 * var(--u));
+  font-size: calc(18 * var(--u)); /* plus grand que la maquette (14 / 20) */
   font-variation-settings: "opsz" 9;
-  line-height: calc(20 * var(--u));
+  line-height: calc(27 * var(--u));
   white-space: nowrap;
   animation: fadeUp 0.9s 1.65s var(--ease) both;
 }
@@ -8602,4 +8602,132 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
   .gc-row { transform: none !important; }
   .gc-scroll { height: auto; }
   .gc-sticky { position: relative; width: 100%; height: auto; padding: 50px 0; overflow-x: auto; }
+}
+
+/* ============ ÉCHELLE TYPOGRAPHIQUE (inspirée de takamoa.com) ============
+   Une seule hiérarchie pour tout le site (valeurs pour 1440 px de large, à l'échelle de chaque section) :
+   titre de section 44 / 1,06, graisse 600, -2 % ; sous-titre de carte 26 / 1,15 ; texte courant 18 / 1,55 ;
+   sur-titre (pastille + mot) 15, majuscules, +5 %. Phrases en minuscules (une seule majuscule).
+   Mobile : titres 32, cartes 22, texte 16. */
+:root {
+  --ty-h2: 44;
+  --ty-h3: 26;
+  --ty-body: 18;
+  --ty-eyebrow: 15;
+}
+
+/* --- atouts (3 cartes) : textes plus grands et plus lisibles, mêmes positions sur tous les écrans (échelle --a) --- */
+.atu-title { top: calc(238 * var(--a)); font-size: calc(24 * var(--a)); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.atu-card--teal .atu-title, .atu-card--gray .atu-title { top: calc(238 * var(--a)); }
+.atu-card--gray .atu-title { top: calc(290 * var(--a)); } /* disposition d'origine : titre et texte en bas de carte */
+.atu-pills { top: calc(310 * var(--a)); }
+.atu-card--teal .atu-pills { top: calc(332 * var(--a)); }
+.atu-text { top: calc(372 * var(--a)); width: calc(375 * var(--a)); font-size: calc(16 * var(--a)); line-height: 1.45; letter-spacing: -0.01em; color: #fff; }
+.atu-card--teal .atu-text { top: calc(392 * var(--a)); width: calc(375 * var(--a)); }
+.atu-card--gray .atu-text { top: calc(384 * var(--a)); width: calc(375 * var(--a)); }
+.atu-dot { top: calc(486 * var(--a)); }
+@media (max-width: 900px) {
+  .atu-text { font-size: calc(16 * var(--a)); line-height: 1.45; }
+}
+
+/* --- panneau « 05 Expertises » : textes plus lisibles (même disposition) --- */
+.svc-kicker { font-size: calc(13 * var(--pv)); }
+.svc-sub { font-size: calc(24 * var(--pv)); line-height: calc(32 * var(--pv)); }
+.svc-text { top: calc(612 * var(--pv)); width: calc(330 * var(--pv)); font-size: calc(16 * var(--pv)); line-height: calc(23 * var(--pv)); letter-spacing: -0.015em; white-space: normal; }
+.svc-text br { display: none; }
+.svc-count { font-size: calc(14 * var(--pv)); }
+
+/* --- sur-titres (pastille jaune + mot) --- */
+.proof-tag, .tm-tag, .why-tag, .faq-tag, .ctc-tag {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.proof-tag { font-size: calc(var(--ty-eyebrow) * var(--p)); }
+.tm-tag { font-size: calc(var(--ty-eyebrow) * var(--t)); }
+.why-tag { font-size: calc(var(--ty-eyebrow) * var(--w)); }
+.faq-tag { font-size: calc(var(--ty-eyebrow) * var(--q)); }
+.ctc-tag { font-size: calc(var(--ty-eyebrow) * var(--c)); }
+
+@media (min-width: 901px) {
+/* --- Intro : « Votre établissement est exceptionnel… » --- */
+.intro-title { font-size: 44px; line-height: 60px; }
+.intro-row { height: 60px; }
+.intro-cols {
+  grid-template-columns: 520px 520px;
+  column-gap: 60px;
+  width: 1100px;
+  margin: 48px 0 0 calc(50% - 550px);
+  font-size: 18px;
+  line-height: 28px;
+}
+.intro-cols div p + p { margin-top: 28px; }
+
+/* --- « Ils nous ont fait confiance » --- */
+.trust-title { font-size: calc(34 * var(--k)); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+
+/* --- « Ce que ça change, concrètement. » --- */
+.proof-title { top: calc(228 * var(--p)); font-size: calc(var(--ty-h2) * var(--p)); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+.proof-sub { top: calc(336 * var(--p)); font-size: calc(var(--ty-body) * var(--p)); line-height: 1.55; letter-spacing: -0.01em; }
+
+/* --- « Nos clients en parlent » --- */
+.tm-title { top: calc(196 * var(--t)); font-size: calc(var(--ty-h2) * var(--t)); font-weight: 600; line-height: 1.06; }
+.tm-tag, .tm-traits { top: calc(206 * var(--t)); }
+.tm-text {
+  font-size: calc(15 * var(--t));
+  line-height: calc(22 * var(--t));
+  letter-spacing: -0.01em;
+  /* avis longs : 9 lignes au plus, la fin s'efface */
+  max-height: calc(22 * 9 * var(--t));
+  overflow: hidden;
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+.tm-text p + p { margin-top: calc(6 * var(--t)); }
+
+/* --- « Pourquoi Tropi'Com » --- */
+.why-title { font-size: calc(var(--ty-h2) * var(--w)); font-weight: 600; line-height: 1.06; }
+.why-title br { display: none; }
+.why-title { width: calc(820 * var(--w)); }
+.why-card-title { font-size: calc(var(--ty-h3) * var(--w)); font-weight: 600; line-height: 1.15; top: calc(250 * var(--w)); }
+.why-card-text { top: calc(296 * var(--w)); font-size: calc(16 * var(--w)); line-height: 1.5; }
+.why-hint { font-size: calc(12 * var(--w)); }
+
+/* --- destinations --- */
+.dst-title { top: calc(222 * var(--o)); font-size: calc(27 * var(--o)); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+.dst-text { top: auto; bottom: calc(24 * var(--o)); font-size: calc(16 * var(--o)); line-height: 1.5; }
+
+/* --- Observatoire --- */
+.obs-title { top: calc(178 * var(--b)); font-size: calc(40 * var(--b)); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+.obs-text { top: calc(286 * var(--b)); width: calc(560 * var(--b)); font-size: calc(var(--ty-body) * var(--b)); line-height: 1.55; letter-spacing: -0.01em; white-space: normal; }
+.obs-text br { display: none; }
+
+/* --- FAQ --- */
+.faq { padding-top: calc(240 * var(--q)); }
+.faq-title { font-size: calc(var(--ty-h2) * var(--q)); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+.faq-q { font-size: calc(var(--ty-body) * var(--q)); font-weight: 500; }
+.faq-a p { font-size: calc(16 * var(--q)); line-height: 1.55; }
+
+/* --- « Parlons de votre prochaine saison. » --- */
+.ctc-title { top: calc(170 * var(--c)); font-size: calc(var(--ty-h2) * var(--c)); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; }
+.ctc-text { top: calc(236 * var(--c)); width: calc(720 * var(--c)); font-size: calc(var(--ty-body) * var(--c)); line-height: 1.55; letter-spacing: -0.01em; white-space: normal; }
+.ctc-text br { display: none; }
+.ctc-cta { top: calc(360 * var(--c)); }
+
+} /* fin min-width 901 */
+
+@media (max-width: 900px) {
+  .intro-title { font-size: 32px; line-height: 44px; }
+  .intro-row { height: auto; }
+  .intro-cols { width: auto; margin: 32px 0 0; grid-template-columns: 1fr; font-size: 16px; line-height: 25px; }
+  .proof-sub { font-size: 16px; }
+  .proof-title, .tm-title, .why-title, .faq-title, .ctc-title, .obs-title { font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+  .why-card-title, .atu-title, .dst-title { font-weight: 600; }
+  .why-title { width: auto; }
+  .tm-text { font-size: 15px; line-height: 22px; max-height: none; mask-image: none; }
+  .why-card-title, .atu-title { font-size: 22px; }
+  .why-card-text, .dst-text, .obs-text, .ctc-text, .faq-q { font-size: 16px; line-height: 1.5; }
+  .dst-title { font-size: 24px; line-height: 1.15; }
+  .dst-text { bottom: auto; }
+  .obs-text, .ctc-text { width: auto; }
+  .faq { padding-top: 72px; }
 }

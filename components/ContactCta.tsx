@@ -107,7 +107,7 @@ export default function ContactCta() {
         <span className="dot" aria-hidden="true"></span>Contact
       </p>
       <h2 className="ctc-title" id="ctc-title">
-        PARLONS DE VOTRE PROCHAINE SAISON.
+        Parlons de votre prochaine saison.
       </h2>
       <p className="ctc-text">
         Trente minutes avec un membre de notre équipe. Nous regardons ensemble votre situation, nous vous disons ce que nous ferions à votre place, et si nous ne sommes pas les{" "}
