@@ -3,7 +3,7 @@
 import { useActionState, useRef, useState } from "react";
 import { saveCaseStudy } from "@/lib/admin/actions";
 import { slugify } from "@/lib/admin/util";
-import { emptyDetails, parseDetails, type CaseDetails } from "@/lib/cases";
+import { HOME_MAX, emptyDetails, parseDetails, type CaseDetails } from "@/lib/cases";
 import type { CaseStudy } from "@/lib/db/schema";
 import GalleryField from "./GalleryField";
 import ImageField from "./ImageField";
@@ -203,6 +203,16 @@ export default function CaseForm({ item, others, created }: { item?: CaseStudy; 
               <input type="radio" name="status" value="published" defaultChecked={item?.status === "published"} />
               <span className="is-pub">Publié</span>
             </label>
+          </div>
+          <div className="adm-field" style={{ marginBottom: 14 }}>
+            <label className="adm-check">
+              <input type="checkbox" checked={d.home} onChange={(e) => set("home", e.target.checked)} />
+              <span aria-hidden="true" />
+              Afficher sur l&apos;accueil
+            </label>
+            <small>
+              {HOME_MAX} au plus, dans l&apos;ordre d&apos;affichage (si elle est publiée). Aucune cochée : les {HOME_MAX} premières.
+            </small>
           </div>
           <button type="submit" className="adm-btn adm-btn--primary" style={{ width: "100%" }} disabled={pending}>
             {pending ? "Enregistrement…" : "Enregistrer"}

@@ -1213,7 +1213,7 @@ a {
 /* Maquette 1440 × 381. --k = 1px à 1440 de large, suit la largeur de l'écran */
 .trust {
   --k: calc(100vw / 1440);
-  --tile: calc(64 * var(--k));
+  --tile: calc(80 * var(--k)); /* logos un peu plus grands que la maquette (64) */
   position: relative;
   height: calc(381 * var(--k));
   overflow: hidden;
@@ -1259,7 +1259,7 @@ a {
 /* Bande de logos : 1312 × 64 à (64, 150), contour 1px noir, défilement continu (vignettes 64 × 64) */
 .trust-strip {
   position: absolute;
-  top: calc(150 * var(--k));
+  top: calc(142 * var(--k));
   left: calc(64 * var(--k));
   right: calc(64 * var(--k));
   height: var(--tile);
@@ -1291,7 +1291,7 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: trustScroll calc(var(--n, 20) * 2.25s) linear infinite;
+  animation: trustScroll calc(var(--n, 20) * 2.8s) linear infinite;
 }
 .trust-track li { flex: none; width: var(--tile); height: var(--tile); }
 .trust-track img { display: block; width: 100%; height: 100%; object-fit: cover; }

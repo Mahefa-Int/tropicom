@@ -18,23 +18,24 @@ import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { parseDetails } from "@/lib/cases";
+import { HOME_MAX, parseDetails } from "@/lib/cases";
 import { CARDS, type CaseCard } from "@/lib/case-stack";
 
-/** « Ce que ça change, concrètement. » : 8 réalisations publiées au plus (ordre de admin → Réalisations),
- *  photo principale, halos de couleur de la maquette à tour de rôle ; relu à chaque enregistrement dans l'admin */
-const HOME_MAX = 8;
+/** « Ce que ça change, concrètement. » : les réalisations publiées cochées « Afficher sur l'accueil »
+ *  (HOME_MAX au plus, ordre de admin → Réalisations) ; aucune cochée : les HOME_MAX premières.
+ *  Photo principale, halos de couleur de la maquette à tour de rôle ; relu à chaque enregistrement dans l'admin */
 async function homeCases(): Promise<CaseCard[] | undefined> {
-  const rows = await db
+  const all = await db
     .select()
     .from(schema.caseStudies)
     .where(eq(schema.caseStudies.status, "published"))
     .orderBy(asc(schema.caseStudies.sortOrder), asc(schema.caseStudies.id))
-    .limit(HOME_MAX)
     .catch((e) => {
       console.error("Accueil : réalisations indisponibles", e);
       return [];
     });
+  const picked = all.filter((r) => parseDetails(r.details).home);
+  const rows = (picked.length ? picked : all).slice(0, HOME_MAX);
   const cards = rows
     .map((r) => {
       const d = parseDetails(r.details);

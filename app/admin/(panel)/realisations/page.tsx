@@ -7,6 +7,7 @@ import { Empty, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import { deleteCaseStudy, unpublishCaseStudy } from "@/lib/admin/actions";
+import { HOME_MAX, parseDetails } from "@/lib/cases";
 
 export const metadata = { title: "Réalisations" };
 
@@ -21,8 +22,9 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
   const { filtre } = await searchParams;
   const status = filtre === "brouillons" ? "draft" : filtre === "publiees" ? "published" : undefined;
   const all = await db
-    .select({ status: schema.caseStudies.status })
+    .select({ status: schema.caseStudies.status, details: schema.caseStudies.details })
     .from(schema.caseStudies);
+  const onHome = all.filter((c) => c.status === "published" && parseDetails(c.details).home).length;
   const count = { undefined: all.length, publiees: all.filter((c) => c.status === "published").length, brouillons: all.filter((c) => c.status === "draft").length };
   const items = await db
     .select()
@@ -50,6 +52,11 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
             </Link>
           ))}
         </div>
+        {onHome > HOME_MAX && (
+          <p className="adm-alert adm-alert--error">
+            {onHome} réalisations publiées sont cochées « Afficher sur l&apos;accueil » : seules les {HOME_MAX} premières (ordre d&apos;affichage) y apparaissent.
+          </p>
+        )}
         {items.length ? (
           <table className="adm-table">
             <thead>
@@ -58,6 +65,7 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
                 <th>Étude de cas</th>
                 <th>Secteur</th>
                 <th>Ordre</th>
+                <th>Accueil</th>
                 <th>Statut</th>
                 <th>Modifiée</th>
                 <th />
@@ -76,6 +84,7 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
                   </td>
                   <td>{c.sector ?? "—"}</td>
                   <td>{c.sortOrder}</td>
+                  <td>{parseDetails(c.details).home ? "Oui" : "—"}</td>
                   <td><StatusBadge status={c.status} /></td>
                   <td>{formatDate(c.updatedAt)}</td>
                   <td>

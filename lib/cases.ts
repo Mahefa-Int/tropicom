@@ -40,6 +40,8 @@ export const DetailsSchema = z.object({
   highlight: z.object({ strong: s(300), text: s(300) }).catch({ strong: "", text: "" }),
   quote: z.object({ text: s(1200), name: s(120), role: s(160), avatar: s(255) }).catch({ text: "", name: "", role: "", avatar: "" }),
   nextId: z.number().int().positive().nullable().catch(null),
+  /** mise en avant dans le paquet de cartes de l'accueil (HOME_MAX au plus) */
+  home: z.boolean().catch(false),
   seoTitle: s(200),
   seoDescription: s(300),
 });
@@ -68,9 +70,13 @@ export const emptyDetails = (): CaseDetails => ({
   highlight: { strong: "", text: "" },
   quote: { text: "", name: "", role: "", avatar: "" },
   nextId: null,
+  home: false,
   seoTitle: "",
   seoDescription: "",
 });
+
+/** nombre de réalisations affichées sur l'accueil (paquet de cartes « Ce que ça change, concrètement. ») */
+export const HOME_MAX = 5;
 
 /** lit la colonne JSON (tolérant : un champ abîmé ou manquant reprend sa valeur par défaut) */
 export function parseDetails(raw: string | null | undefined): CaseDetails {
