@@ -263,7 +263,7 @@ export function CareersOffer() {
           moment.
         </h3>
         <p className="car-card-ph">[Intitulés des postes en cours]</p>
-        <a href="#" className="cta car-cta car-card-cta">
+        <a href="/contact" className="cta car-cta car-card-cta">
           <CtaIcon />
           <span className="cta-label">Voir les postes ouverts</span>
         </a>
@@ -276,7 +276,7 @@ export function CareersOffer() {
           même.
         </h3>
         <p className="car-card-ph">[Nous gardons les bons profils]</p>
-        <a href="#" className="cta car-cta car-card-cta">
+        <a href="/contact" className="cta car-cta car-card-cta">
           <CtaIcon />
           <span className="cta-label">Nous écrire</span>
         </a>

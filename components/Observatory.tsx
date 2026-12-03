@@ -63,7 +63,7 @@ export default function Observatory() {
         dix écarts qui expliquent la majorité des résultats.
       </p>
 
-      <a href="#" className="cta obs-cta">
+      <a href="/contact" className="cta obs-cta">
         <CtaIcon />
         <span className="cta-label">Recevoir le rapport</span>
       </a>

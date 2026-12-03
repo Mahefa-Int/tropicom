@@ -141,13 +141,13 @@ export default function Navbar() {
             ),
           )}
         </ul>
-        <a href="#" className="cta cta-mobile">
+        <a href="/rendez-vous" className="cta cta-mobile">
           <CtaIcon />
           <span className="cta-label">Demander un diagnostic</span>
         </a>
       </nav>
 
-      <a href="#" className="cta cta-desktop">
+      <a href="/rendez-vous" className="cta cta-desktop">
         <CtaIcon />
         <span className="cta-label">Demander un diagnostic</span>
       </a>

@@ -219,7 +219,7 @@ export default function Services() {
             </span>
             <span>05</span>
           </p>
-          <a href="#" className="cta svc-btn">
+          <a href="/expertises" className="cta svc-btn">
             <CtaIcon />
             <span className="cta-label">Découvrir plus</span>
           </a>

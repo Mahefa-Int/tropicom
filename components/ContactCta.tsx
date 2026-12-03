@@ -114,7 +114,7 @@ export default function ContactCta() {
         <br />
         bons interlocuteurs, nous vous le disons aussi.
       </p>
-      <a href="#" className="cta ctc-cta">
+      <a href="/rendez-vous" className="cta ctc-cta">
         <CtaIcon />
         <span className="cta-label">Réserver un créneau</span>
       </a>
