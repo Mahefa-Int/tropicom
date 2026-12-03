@@ -5,6 +5,9 @@ import { requireUser } from "@/lib/admin/dal";
 import { formatDateTime } from "@/lib/admin/util";
 import { Empty, PageHead } from "@/components/admin/ui";
 import TeamEmailForm from "@/components/admin/TeamEmailForm";
+import ConfirmButton from "@/components/admin/ConfirmButton";
+import { Icons } from "@/components/admin/icons";
+import { deleteMessage } from "@/lib/admin/actions";
 import { teamEmail } from "@/lib/mailer";
 
 export const metadata = { title: "Messages" };
@@ -37,6 +40,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 <th>Objet</th>
                 <th>Origine</th>
                 <th>Reçu</th>
+                <th />
               </tr>
             </thead>
             <tbody>
@@ -51,6 +55,14 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                   </td>
                   <td><span className="adm-badge adm-badge--teal">{SOURCES[m.source] ?? m.source}</span></td>
                   <td>{formatDateTime(m.createdAt)}</td>
+                  <td>
+                    <div className="adm-actions">
+                      <Link href={`/admin/messages/${m.id}`} className="adm-btn adm-btn--sm">Voir le détail</Link>
+                      <ConfirmButton action={deleteMessage.bind(null, m.id)} confirm={`Supprimer le message de ${m.name} ?`} label="Supprimer">
+                        {Icons.trash}
+                      </ConfirmButton>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
