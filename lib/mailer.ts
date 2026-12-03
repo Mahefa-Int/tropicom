@@ -1,5 +1,7 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
+import { eq } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
 
 /**
  * Envoi d'e-mails (confirmations de rendez-vous). Facultatif : sans réglage SMTP, rien n'est envoyé
@@ -8,7 +10,8 @@ import nodemailer, { type Transporter } from "nodemailer";
  * Variables d'environnement :
  *   SMTP_HOST, SMTP_PORT (465 ou 587), SMTP_USER, SMTP_PASS
  *   MAIL_FROM  expéditeur affiché, ex. « Tropi'Com <admin@tropicomagency.com> » (par défaut SMTP_USER)
- *   MAIL_TEAM  adresse qui reçoit les nouveaux rendez-vous et messages (par défaut admin@tropicomagency.com)
+ *   MAIL_TEAM  adresse qui reçoit les nouveaux rendez-vous et messages (par défaut admin@tropicomagency.com) ;
+ *              remplacée par l'adresse réglée dans admin → Messages (« Adresse de réception »), si elle est remplie
  *   MAIL_TRANSPORT=sendmail  sans compte SMTP : envoi par le serveur lui-même (/usr/sbin/sendmail chez PlanetHoster).
  *              Pour des tests : ces e-mails risquent d'arriver en spam. Mettre MAIL_FROM.
  * Avec Google Workspace : SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER=admin@tropicomagency.com,
@@ -17,7 +20,17 @@ import nodemailer, { type Transporter } from "nodemailer";
 const smtpReady = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 const useSendmail = () => !smtpReady() && process.env.MAIL_TRANSPORT === "sendmail";
 export const mailReady = () => smtpReady() || useSendmail();
-export const teamEmail = () => process.env.MAIL_TEAM || "admin@tropicomagency.com";
+export const TEAM_EMAIL_KEY = "mail.team";
+const defaultTeamEmail = () => process.env.MAIL_TEAM || "admin@tropicomagency.com";
+
+/** adresse(s) qui reçoivent les avis (séparées par des virgules) : réglage de l'admin, sinon MAIL_TEAM */
+export async function teamEmail(): Promise<string> {
+  try {
+    const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, TEAM_EMAIL_KEY)).limit(1);
+    if (row?.value) return row.value;
+  } catch {}
+  return defaultTeamEmail();
+}
 
 let transport: Transporter | undefined;
 function getTransport() {

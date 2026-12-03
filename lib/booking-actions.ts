@@ -97,7 +97,7 @@ export async function bookAppointment(raw: unknown): Promise<BookResult> {
   const first = d.name.split(" ")[0];
   const mailed = await sendMail({
     to: d.email,
-    replyTo: teamEmail(),
+    replyTo: await teamEmail(),
     subject: `Votre rendez-vous avec Tropi'Com : ${longDate(start, d.tz)} à ${hhmm(start, d.tz)}`,
     ics,
     text: [
@@ -116,7 +116,7 @@ export async function bookAppointment(raw: unknown): Promise<BookResult> {
     ].join("\n"),
   });
   await sendMail({
-    to: teamEmail(),
+    to: await teamEmail(),
     replyTo: d.email,
     subject: `Nouveau rendez-vous : ${d.name} · ${longDate(start, AGENCY_TZ)} à ${hhmm(start, AGENCY_TZ)}`,
     ics,

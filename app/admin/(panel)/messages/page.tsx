@@ -4,6 +4,8 @@ import { db, schema } from "@/lib/db";
 import { requireUser } from "@/lib/admin/dal";
 import { formatDateTime } from "@/lib/admin/util";
 import { Empty, PageHead } from "@/components/admin/ui";
+import TeamEmailForm from "@/components/admin/TeamEmailForm";
+import { teamEmail } from "@/lib/mailer";
 
 export const metadata = { title: "Messages" };
 
@@ -17,9 +19,11 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
     .from(schema.messages)
     .where(filtre === "non-lus" ? eq(schema.messages.isRead, false) : undefined)
     .orderBy(desc(schema.messages.createdAt));
+  const email = await teamEmail();
   return (
     <>
       <PageHead title="Messages" text="Les demandes envoyées par les formulaires du site." />
+      <TeamEmailForm email={email} />
       <section className="adm-card">
         <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
           <Link href="/admin/messages" className={"adm-btn adm-btn--sm" + (filtre ? " adm-btn--ghost" : "")}>Tous</Link>

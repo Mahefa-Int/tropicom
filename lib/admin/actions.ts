@@ -21,6 +21,7 @@ import { toOptimizedWebp, uploadDir } from "./images";
 import { REVIEW_KEYS } from "@/lib/reviews";
 import { MAINTENANCE_KEY, clearMaintenanceCache } from "@/lib/maintenance";
 import { CALENDLY_KEY } from "@/lib/booking-link";
+import { TEAM_EMAIL_KEY } from "@/lib/mailer";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const optional = (v: string) => (v === "" ? null : v);
@@ -380,6 +381,22 @@ export async function saveReviewSettings(_: FormState, form: FormData): Promise<
   revalidatePath("/");
   revalidatePath("/admin/avis");
   return { ok: "Réglages enregistrés." };
+}
+
+/* ------------------------------------------------------------------ adresse de réception des e-mails */
+
+/** adresse(s) qui reçoivent les avis « Nouveau message » (plusieurs : séparées par des virgules) */
+export async function saveTeamEmail(_: FormState, form: FormData): Promise<FormState> {
+  await requireUser();
+  const raw = str(form, "email");
+  const list = raw.split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean);
+  if (!list.length) return { error: "Indiquez au moins une adresse e-mail.", fields: { email: raw } };
+  const bad = list.find((e) => !z.string().email().safeParse(e).success);
+  if (bad) return { error: `Adresse invalide : ${bad}`, fields: { email: raw } };
+  const value = list.join(", ");
+  await db.insert(schema.settings).values({ key: TEAM_EMAIL_KEY, value }).onDuplicateKeyUpdate({ set: { value } });
+  revalidatePath("/admin/messages");
+  return { ok: `Enregistré : les nouveaux messages seront envoyés à ${value}.`, fields: { email: value } };
 }
 
 /* ------------------------------------------------------------------ lien Calendly */

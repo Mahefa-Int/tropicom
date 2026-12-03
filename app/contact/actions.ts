@@ -86,6 +86,6 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
     services,
     source: d.source,
   });
-  await sendMail({ to: teamEmail(), replyTo: d.email, ...mail });
+  await sendMail({ to: await teamEmail(), replyTo: d.email, ...mail });
   return { ok: true };
 }
