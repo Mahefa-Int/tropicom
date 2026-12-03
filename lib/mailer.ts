@@ -36,10 +36,10 @@ function getTransport() {
   return transport;
 }
 
-type Mail = { to: string; subject: string; text: string; replyTo?: string; ics?: string };
+type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; ics?: string };
 
 /** envoie un e-mail ; renvoie false (sans erreur) si l'envoi n'est pas configuré ou échoue */
-export async function sendMail({ to, subject, text, replyTo, ics }: Mail) {
+export async function sendMail({ to, subject, text, html, replyTo, ics }: Mail) {
   if (!mailReady()) return false;
   try {
     await getTransport().sendMail({
@@ -48,6 +48,7 @@ export async function sendMail({ to, subject, text, replyTo, ics }: Mail) {
       to,
       subject,
       text,
+      html,
       replyTo,
       attachments: ics ? [{ filename: "rendez-vous-tropicom.ics", content: ics, contentType: "text/calendar; charset=utf-8; method=PUBLISH" }] : undefined,
     });

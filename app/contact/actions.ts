@@ -10,6 +10,7 @@ import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { BUDGETS, PRIORITIES, SERVICES } from "@/lib/contact";
 import { sendMail, teamEmail } from "@/lib/mailer";
+import { contactTeamMail } from "@/lib/mail-templates";
 
 export type ContactState = { ok?: boolean; error?: string; fields?: Record<string, string> };
 
@@ -53,8 +54,9 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
     `Nous a connus par : ${d.source || "—"}`,
   ].join("\n");
 
+  let id: number | undefined;
   try {
-    await db.insert(schema.messages).values({
+    const [r] = await db.insert(schema.messages).values({
       name: d.name,
       email: d.email,
       phone: d.phone || null,
@@ -62,7 +64,8 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
       subject: d.project ? `Projet : ${d.project}` : "Demande de contact",
       body,
       source: "contact",
-    });
+    }).$returningId();
+    id = r?.id;
   } catch (e) {
     console.error("Contact : enregistrement impossible", e);
     return { error: "L'envoi a échoué. Réessayez, ou écrivez-nous directement à admin@tropicomagency.com.", fields };
@@ -71,20 +74,18 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
   sent.set(ip, { n: (s && s.until > Date.now() ? s.n : 0) + 1, until: Date.now() + 10 * 60 * 1000 });
 
   // avis à l'équipe (sans effet si l'envoi n'est pas configuré ; « Répondre » écrit directement au visiteur)
-  await sendMail({
-    to: teamEmail(),
-    replyTo: d.email,
-    subject: `Nouveau message : ${d.name}${d.project ? ` · ${d.project}` : ""}`,
-    text: [
-      `Nom : ${d.name}`,
-      `E-mail : ${d.email}`,
-      `Téléphone / WhatsApp : ${d.phone || "—"}`,
-      `Projet / établissement : ${d.project || "—"}`,
-      "",
-      body,
-      "",
-      "Message enregistré aussi dans l'admin → Messages.",
-    ].join("\n"),
+  const mail = contactTeamMail({
+    id,
+    name: d.name,
+    email: d.email,
+    phone: d.phone,
+    project: d.project,
+    message: d.message,
+    budget: d.budget,
+    priorities,
+    services,
+    source: d.source,
   });
+  await sendMail({ to: teamEmail(), replyTo: d.email, ...mail });
   return { ok: true };
 }
