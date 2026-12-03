@@ -6,7 +6,6 @@ import { BUDGETS, CONTACT, PRIORITIES, SERVICES } from "@/lib/contact";
 import GlowField, { type Glow } from "./GlowField";
 import Fireflies from "./Fireflies";
 import CtaIcon from "./CtaIcon";
-import Booking from "./Booking";
 
 /**
  * Page Contact.
@@ -33,7 +32,6 @@ const LINES: { label: string; value: string[]; href?: string; external?: boolean
 
 export default function Contact() {
   const heroRef = useRef<HTMLElement>(null);
-  const bookRef = useRef<HTMLDialogElement>(null);
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, {});
   const f = state.fields ?? {};
 
@@ -73,10 +71,11 @@ export default function Contact() {
                 </svg>
               </span>
             </a>
-            <button type="button" className="cta ct-cta" onClick={() => bookRef.current?.showModal()}>
+            {/* lien Calendly réglé dans admin → Rendez-vous (via /rendez-vous) */}
+            <a href="/rendez-vous" className="cta ct-cta">
               <CtaIcon />
               <span className="cta-label">Prendre rendez-vous</span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -211,21 +210,6 @@ export default function Contact() {
         </ol>
       </div>
 
-      {/* prise de rendez-vous en fenêtre (prototype, voir components/Booking.tsx) */}
-      <dialog
-        ref={bookRef}
-        className="bk-dialog"
-        aria-label="Prendre rendez-vous"
-        // fermeture uniquement par la croix (ni clic à côté, ni touche Échap)
-        onCancel={(e) => e.preventDefault()}
-      >
-        <button type="button" className="bk-dialog-x" onClick={() => bookRef.current?.close()} aria-label="Fermer">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-        <Booking popup />
-      </dialog>
     </section>
   );
 }

@@ -20,6 +20,7 @@ import { DetailsSchema, HOME_MAX, emptyDetails, fullTitle, parseDetails } from "
 import { toOptimizedWebp, uploadDir } from "./images";
 import { REVIEW_KEYS } from "@/lib/reviews";
 import { MAINTENANCE_KEY, clearMaintenanceCache } from "@/lib/maintenance";
+import { CALENDLY_KEY } from "@/lib/booking-link";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const optional = (v: string) => (v === "" ? null : v);
@@ -379,6 +380,18 @@ export async function saveReviewSettings(_: FormState, form: FormData): Promise<
   revalidatePath("/");
   revalidatePath("/admin/avis");
   return { ok: "Réglages enregistrés." };
+}
+
+/* ------------------------------------------------------------------ lien Calendly */
+
+/** lien des boutons de prise de rendez-vous (vide = boutons sans action) */
+export async function saveCalendlyUrl(_: FormState, form: FormData): Promise<FormState> {
+  await requireUser();
+  const url = str(form, "url");
+  if (url && !/^https:\/\/[^\s]+\.[^\s]+$/.test(url)) return { error: "Le lien doit commencer par https:// (ex. https://calendly.com/tropicom/diagnostic).", fields: { url } };
+  await db.insert(schema.settings).values({ key: CALENDLY_KEY, value: url }).onDuplicateKeyUpdate({ set: { value: url } });
+  revalidatePath("/admin/rendez-vous");
+  return { ok: url ? "Lien enregistré : les boutons du site l'ouvrent maintenant." : "Lien retiré : les boutons de rendez-vous ne font plus rien." };
 }
 
 /* ------------------------------------------------------------------ maintenance */

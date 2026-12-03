@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Bangers } from "next/font/google";
 import "./globals.css";
 import PageViewTracker from "@/components/PageViewTracker";
+import CalendlyPopup from "@/components/CalendlyPopup";
 
 // Polices (auto-hébergées par Next.js) : DM Sans avec l'axe optique, comme sur la maquette
 const dmSans = DM_Sans({
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* compteur de pages vues (admin → Statistiques) */}
         <PageViewTracker />
+        {/* prise de rendez-vous : Calendly en fenêtre (liens vers /rendez-vous) */}
+        <CalendlyPopup />
       </body>
     </html>
   );

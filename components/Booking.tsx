@@ -158,7 +158,7 @@ export default function Booking({ popup = false }: { popup?: boolean }) {
             <Fireflies className="bkr-fireflies" count={12} left={ffLeft} top={ffTop} />
           </>
         )}
-        {/* ---------- colonne de gauche : le rendez-vous (page /rendez-vous seulement ; en fenêtre, résumé en haut du formulaire) ---------- */}
+        {/* ---------- colonne de gauche : le rendez-vous (version pleine page, plus utilisée ; en fenêtre, résumé en haut du formulaire) ---------- */}
         {!popup && (
         <aside className="bk-info">
           {step === "choose" ? (

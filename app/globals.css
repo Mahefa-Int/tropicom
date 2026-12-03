@@ -8757,3 +8757,13 @@ a.ct-line:hover .ct-arrow { border-color: var(--black); background: var(--black)
   .obs-text, .ctc-text { width: auto; }
   .faq { padding-top: 72px; }
 }
+
+/* ------------------------------------------------------------------ Calendly en fenêtre (components/CalendlyPopup.tsx) */
+.cal-dialog { width: min(820px, calc(100vw - 32px)); max-width: none; height: min(640px, calc(100dvh - 48px)); max-height: none; margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9); }
+.cal-dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cal-dialog[open] { display: block; animation: mtPop 0.4s var(--ease); }
+.cal-dialog .bk-dialog-x { position: absolute; top: 12px; right: 12px; float: none; margin: 0; }
+.cal-dialog iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 900px) {
+  .cal-dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+}

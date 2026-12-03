@@ -3,10 +3,11 @@ import { db, schema } from "@/lib/db";
 import { requireUser } from "@/lib/admin/dal";
 import { cancelAppointment, deleteAppointment } from "@/lib/admin/actions";
 import { AGENCY_TZ, hhmm, longDate, zoneLabel } from "@/lib/booking";
-import { mailReady } from "@/lib/mailer";
-import { Empty, PageHead } from "@/components/admin/ui";
+import { PageHead } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
 import ConfirmButton from "@/components/admin/ConfirmButton";
+import CalendlyForm from "@/components/admin/CalendlyForm";
+import { getCalendlyUrl } from "@/lib/booking-link";
 import type { Appointment } from "@/lib/db/schema";
 
 export const metadata = { title: "Rendez-vous" };
@@ -86,7 +87,7 @@ function Table({ list, upcoming }: { list: Appointment[]; upcoming: boolean }) {
 export default async function AppointmentsPage() {
   await requireUser();
   const now = new Date();
-  const [upcoming, past] = await Promise.all([
+  const [upcoming, past, calendly] = await Promise.all([
     db
       .select()
       .from(schema.appointments)
@@ -98,26 +99,19 @@ export default async function AppointmentsPage() {
       .where(or(eq(schema.appointments.status, "cancelled"), lte(schema.appointments.endsAt, now)))
       .orderBy(desc(schema.appointments.startsAt))
       .limit(50),
+    getCalendlyUrl(),
   ]);
   return (
     <>
-      <PageHead title="Rendez-vous" text="Les rendez-vous pris en ligne (page Contact → « Prendre rendez-vous »)." />
-      {!mailReady() && (
-        <div className="adm-notice" style={{ marginBottom: 16 }}>
-          {Icons.info}
-          <div>
-            <b>Les e-mails de confirmation ne sont pas encore envoyés.</b>
-            <ol>
-              <li>Les rendez-vous sont bien enregistrés ici, mais ni le client ni l’équipe ne reçoivent d’e-mail.</li>
-              <li>Pour les activer : renseigner SMTP_HOST, SMTP_PORT, SMTP_USER et SMTP_PASS sur le serveur (voir la documentation).</li>
-            </ol>
-          </div>
-        </div>
+      <PageHead title="Rendez-vous" text="Lien Calendly des boutons de prise de rendez-vous du site." />
+      <CalendlyForm url={calendly} />
+      {/* rendez-vous pris avec l'ancien système intégré (désactivé) : affichés seulement s'il y en a */}
+      {upcoming.length > 0 && (
+        <section className="adm-card" style={{ marginBottom: 16 }}>
+          <h2>À venir</h2>
+          <Table list={upcoming} upcoming />
+        </section>
       )}
-      <section className="adm-card" style={{ marginBottom: 16 }}>
-        <h2>À venir</h2>
-        {upcoming.length ? <Table list={upcoming} upcoming /> : <Empty title="Aucun rendez-vous à venir" text="Les réservations faites sur le site apparaîtront ici." />}
-      </section>
       {past.length > 0 && (
         <section className="adm-card">
           <h2>Passés et annulés</h2>
