@@ -5,6 +5,9 @@ import { requireUser } from "@/lib/admin/dal";
 import { formatDate, formatDateTime } from "@/lib/admin/util";
 import { Empty, LineChart, PageHead, StatusBadge } from "@/components/admin/ui";
 import { Icons } from "@/components/admin/icons";
+import ConfirmButton from "@/components/admin/ConfirmButton";
+import { setMaintenance } from "@/lib/admin/actions";
+import { clearMaintenanceCache, isMaintenance } from "@/lib/maintenance";
 
 export const metadata = { title: "Tableau de bord" };
 
@@ -13,6 +16,8 @@ const SOLID: Record<string, string> = {"rgba(70,167,88,.3)": "#46a758", "rgba(62
 
 export default async function Dashboard() {
   const user = await requireUser();
+  clearMaintenanceCache();
+  const maint = await isMaintenance();
   const since = new Date(Date.now() - 28 * 864e5).toISOString().slice(0, 10);
 
   const [[published], [drafts], [cases], [unread], [mediaCount], lastMessages, lastPosts, gsc, [gscTotal]] = await Promise.all([
@@ -42,6 +47,23 @@ export default async function Dashboard() {
           Nouvel article
         </Link>
       </PageHead>
+
+      {/* interrupteur du mode maintenance (lib/maintenance.ts) : effet immédiat sur le site public */}
+      <section className="adm-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 16 }}>
+        <div>
+          <h2 style={{ marginBottom: 6 }}>Site public</h2>
+          <span className={`adm-badge ${maint ? "adm-badge--yellow" : "adm-badge--green"}`}>
+            {maint ? "En maintenance : les visiteurs voient la page d'attente (accès avec le code d'aperçu)" : "En ligne : visible par tout le monde"}
+          </span>
+        </div>
+        <ConfirmButton
+          action={setMaintenance.bind(null, !maint)}
+          confirm={maint ? "Ouvrir le site au public ?" : "Mettre le site en maintenance ? Les visiteurs verront la page d'attente."}
+          className={maint ? "adm-btn adm-btn--primary" : "adm-btn"}
+        >
+          {maint ? "Ouvrir le site au public" : "Mettre en maintenance"}
+        </ConfirmButton>
+      </section>
 
       <div className="adm-grid adm-grid--stats" style={{ marginBottom: 16 }}>
         {stats.map((s) => (

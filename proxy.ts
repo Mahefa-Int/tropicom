@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { PREVIEW_COOKIE, maintenanceOn, previewToken } from "@/lib/preview";
+import { PREVIEW_COOKIE, previewToken } from "@/lib/preview";
+import { isMaintenance } from "@/lib/maintenance";
 
 /**
  * Proxy (ex-« middleware » de Next.js).
@@ -7,7 +8,7 @@ import { PREVIEW_COOKIE, maintenanceOn, previewToken } from "@/lib/preview";
  *    est faite sur chaque page et chaque action par lib/admin/dal.ts. Toutes les pages de l'admin sont exclues
  *    des moteurs de recherche (en-tête X-Robots-Tag).
  * 0. tropicomagency.com (sans www) redirige vers www.tropicomagency.com.
- * 2. Maintenance (lib/preview.ts) : les pages publiques affichent /maintenance (l'adresse reste la même),
+ * 2. Maintenance (interrupteur de l'admin, lib/maintenance.ts ; à défaut variable MAINTENANCE, lib/preview.ts) : les pages publiques affichent /maintenance (l'adresse reste la même),
  *    sauf pour qui s'est connecté à l'aperçu (cadenas de la page de maintenance).
  */
 export async function proxy(req: NextRequest) {
@@ -30,7 +31,7 @@ export async function proxy(req: NextRequest) {
     return res;
   }
 
-  if (maintenanceOn() && pathname !== "/maintenance") {
+  if (pathname !== "/maintenance" && (await isMaintenance())) {
     const token = req.cookies.get(PREVIEW_COOKIE)?.value;
     if (!token || token !== (await previewToken())) {
       const res = NextResponse.rewrite(new URL("/maintenance", req.nextUrl));

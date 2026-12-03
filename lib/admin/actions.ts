@@ -19,6 +19,7 @@ import { slugify, type FormState } from "./util";
 import { DetailsSchema, HOME_MAX, emptyDetails, fullTitle, parseDetails } from "@/lib/cases";
 import { toOptimizedWebp, uploadDir } from "./images";
 import { REVIEW_KEYS } from "@/lib/reviews";
+import { MAINTENANCE_KEY, clearMaintenanceCache } from "@/lib/maintenance";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const optional = (v: string) => (v === "" ? null : v);
@@ -378,6 +379,17 @@ export async function saveReviewSettings(_: FormState, form: FormData): Promise<
   revalidatePath("/");
   revalidatePath("/admin/avis");
   return { ok: "Réglages enregistrés." };
+}
+
+/* ------------------------------------------------------------------ maintenance */
+
+/** interrupteur « Site en maintenance » du tableau de bord (effet immédiat, sans redémarrage) */
+export async function setMaintenance(on: boolean) {
+  await requireUser();
+  const value = on ? "on" : "off";
+  await db.insert(schema.settings).values({ key: MAINTENANCE_KEY, value }).onDuplicateKeyUpdate({ set: { value } });
+  clearMaintenanceCache();
+  revalidatePath("/", "layout");
 }
 
 /* ------------------------------------------------------------------ médias */

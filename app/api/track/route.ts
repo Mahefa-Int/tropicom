@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { PREVIEW_COOKIE, maintenanceOn, previewToken } from "@/lib/preview";
+import { PREVIEW_COOKIE, previewToken } from "@/lib/preview";
+import { isMaintenance } from "@/lib/maintenance";
 
 /**
  * Compteur de pages vues (admin → Statistiques → « Pages les plus visitées »).
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   if (BOT.test(req.headers.get("user-agent") ?? "")) return new Response(null, { status: 204 });
   const jar = await cookies();
   if (jar.has("tc_admin")) return new Response(null, { status: 204 });
-  if (maintenanceOn() && jar.get(PREVIEW_COOKIE)?.value !== (await previewToken())) return new Response(null, { status: 204 });
+  if ((await isMaintenance()) && jar.get(PREVIEW_COOKIE)?.value !== (await previewToken())) return new Response(null, { status: 204 });
 
   const body = (await req.json().catch(() => ({}))) as { path?: unknown };
   let path = typeof body.path === "string" ? body.path : "";
