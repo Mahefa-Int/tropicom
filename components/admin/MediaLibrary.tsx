@@ -164,6 +164,60 @@ function Detail({ m, onClose }: { m: Item; onClose: () => void }) {
   );
 }
 
+/**
+ * « Optimiser toutes les images » : optimise une à une (à la suite, pour ne pas surcharger le serveur)
+ * toutes les images qui ne le sont pas encore, avec leur texte alternatif enregistré.
+ */
+function OptimizeAll({ items }: { items: Item[] }) {
+  const todo = items.filter(needsOptim);
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [report, setReport] = useState("");
+  if (!todo.length && !report) return null;
+
+  const run = async () => {
+    if (!window.confirm(`Optimiser ${todo.length} image${todo.length > 1 ? "s" : ""} ? Cela peut prendre un moment : gardez la page ouverte.`)) return;
+    setBusy(true);
+    setReport("");
+    let before = 0;
+    let after = 0;
+    let done = 0;
+    const errors: string[] = [];
+    for (const [i, m] of todo.entries()) {
+      setProgress(`Optimisation ${i + 1} / ${todo.length}…`);
+      try {
+        const r = await optimizeMedia(m.id);
+        if ("error" in r) errors.push(`${m.originalName ?? "image"} : ${r.error}`);
+        else {
+          done++;
+          before += r.before;
+          after += r.after;
+        }
+      } catch {
+        errors.push(`${m.originalName ?? "image"} : échec`);
+      }
+    }
+    const gain = before > after ? ` : ${ko(before)} → ${ko(after)} (−${Math.round((1 - after / before) * 100)} %)` : "";
+    setReport(`${done} image${done > 1 ? "s" : ""} optimisée${done > 1 ? "s" : ""}${gain}.${errors.length ? ` Non optimisées : ${errors.join(" ; ")}` : ""}`);
+    setProgress("");
+    setBusy(false);
+  };
+
+  return (
+    <div className="adm-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 16 }}>
+      <div>
+        <h2 style={{ marginBottom: 6 }}>{todo.length ? `${todo.length} image${todo.length > 1 ? "s" : ""} à optimiser` : "Toutes les images sont optimisées"}</h2>
+        <span className="adm-card-text">{progress || report || "Conversion en webp et poids réduit, sans perte visible. Les images avec un texte alternatif sont renommées d’après lui."}</span>
+      </div>
+      {todo.length > 0 && (
+        <button type="button" className="adm-btn adm-btn--primary" disabled={busy} onClick={run}>
+          {busy ? progress : `Optimiser ${todo.length > 1 ? `les ${todo.length} images` : "l’image"}`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** médiathèque : grille d'images ; un clic ouvre le détail (optimisation, textes, ouverture, suppression) */
 export default function MediaLibrary({ items }: { items: Item[] }) {
   const [openId, setOpenId] = useState<number | null>(null);
@@ -181,6 +235,7 @@ export default function MediaLibrary({ items }: { items: Item[] }) {
 
   return (
     <>
+      <OptimizeAll items={items} />
       <div className="adm-media">
         {items.filter((m) => !gone.includes(m.id)).map((m) => (
           <div key={m.id} className="adm-tile-wrap">
