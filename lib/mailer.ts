@@ -9,7 +9,7 @@ import { db, schema } from "@/lib/db";
  *
  * Variables d'environnement :
  *   SMTP_HOST, SMTP_PORT (465 ou 587), SMTP_USER, SMTP_PASS
- *   MAIL_FROM  expéditeur affiché, ex. « Tropi'Com <admin@tropicomagency.com> » (par défaut SMTP_USER)
+ *   MAIL_FROM  expéditeur affiché, ex. « Tropi'Com <admin@tropicomagency.com> » (par défaut SMTP_USER, ou noreply@tropicomagency.com avec sendmail)
  *   MAIL_TEAM  adresse qui reçoit les nouveaux rendez-vous et messages (par défaut admin@tropicomagency.com) ;
  *              remplacée par l'adresse réglée dans admin → Messages (« Adresse de réception »), si elle est remplie
  *   MAIL_TRANSPORT=sendmail  sans compte SMTP : envoi par le serveur lui-même (/usr/sbin/sendmail chez PlanetHoster).
@@ -56,8 +56,9 @@ export async function sendMail({ to, subject, text, html, replyTo, ics }: Mail) 
   if (!mailReady()) return false;
   try {
     await getTransport().sendMail({
-      // sans MAIL_FROM ni compte SMTP (envoi par le serveur) : l'adresse du serveur, ajoutée par sendmail
-      from: process.env.MAIL_FROM || (process.env.SMTP_USER ? `Tropi'Com <${process.env.SMTP_USER}>` : undefined),
+      // sans MAIL_FROM : le compte SMTP, ou (envoi par le serveur) une adresse du domaine, signée DKIM par PlanetHoster —
+      // l'adresse technique du serveur (…@node9-ca.n0c.com) est rejetée par Gmail
+      from: process.env.MAIL_FROM || (smtpReady() ? `Tropi'Com <${process.env.SMTP_USER}>` : "Tropi'Com <noreply@tropicomagency.com>"),
       to,
       subject,
       text,
