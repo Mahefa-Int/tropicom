@@ -1,9 +1,12 @@
 /**
  * Modèles d'e-mails (HTML + texte brut). Mise en page en tableaux et styles en ligne : c'est ce que les
  * messageries (Gmail, Outlook, Apple Mail) affichent correctement. Polices système (DM Sans n'est pas chargée par Gmail).
- * Logo : /images/email/logo-tropicom.png (PNG, lu partout ; le webp et le SVG ne le sont pas).
+ * Logo : public/images/email/logo-tropicom.png, joint au mail (cid) : il s'affiche sans être téléchargé depuis le site
+ * (Gmail masque les images externes, par exemple dans les spams).
  */
 const SITE = "https://www.tropicomagency.com";
+/** identifiant du logo joint au mail (voir lib/mailer.ts) */
+export const LOGO_CID = "logo@tropicomagency.com";
 const C = { black: "#0b0b0b", gold: "#f7c227", magenta: "#de0b7d", text: "#1b1b1b", muted: "#6b6b6b", line: "#ececec", bg: "#f3f2ef" };
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 
@@ -37,7 +40,7 @@ function layout({ preheader, eyebrow, title, body }: { preheader: string; eyebro
           <td style="background:${C.black};border-radius:20px 20px 0 0;padding:26px 32px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td><a href="${SITE}"><img src="${SITE}/images/email/logo-tropicom.png" width="88" height="48" alt="Tropi'Com" style="display:block;border:0;"></a></td>
+                <td><a href="${SITE}"><img src="cid:${LOGO_CID}" width="88" height="48" alt="Tropi'Com" style="display:block;border:0;"></a></td>
                 <td align="right" style="font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:${C.gold};">${esc(eyebrow)}</td>
               </tr>
             </table>
@@ -109,7 +112,7 @@ export function contactTeamMail(d: ContactMail) {
     </table>
 
     <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${C.muted};">Message</p>
-    <div style="margin:0 0 28px;padding:18px 20px;border-left:4px solid ${C.gold};border-radius:4px 12px 12px 4px;background:#faf8f2;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.text};">
+    <div style="margin:0 0 28px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.text};">
       ${d.message ? nl2br(d.message) : `<span style="color:${C.muted};">(pas de message)</span>`}
     </div>
 

@@ -1,7 +1,10 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { eq } from "drizzle-orm";
+import path from "node:path";
+import { readFile } from "node:fs/promises";
 import { db, schema } from "@/lib/db";
+import { LOGO_CID } from "@/lib/mail-templates";
 
 /**
  * Envoi d'e-mails (confirmations de rendez-vous). Facultatif : sans réglage SMTP, rien n'est envoyé
@@ -49,6 +52,14 @@ function getTransport() {
   return transport;
 }
 
+/** logo joint aux mails HTML (lu une fois ; absent = mail envoyé sans logo plutôt que pas de mail) */
+let logoBuf: Promise<Buffer | null> | undefined;
+const logo = () =>
+  (logoBuf ??= readFile(path.join(process.cwd(), "public/images/email/logo-tropicom.png"))
+    // le dossier de lancement n'est pas toujours celui du site (PlanetHoster) : on le prend alors sur le site
+    .catch(() => fetch("https://www.tropicomagency.com/images/email/logo-tropicom.png").then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()) : null)))
+    .catch(() => null));
+
 type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; ics?: string };
 
 /** envoie un e-mail ; renvoie false (sans erreur) si l'envoi n'est pas configuré ou échoue */
@@ -64,7 +75,11 @@ export async function sendMail({ to, subject, text, html, replyTo, ics }: Mail) 
       text,
       html,
       replyTo,
-      attachments: ics ? [{ filename: "rendez-vous-tropicom.ics", content: ics, contentType: "text/calendar; charset=utf-8; method=PUBLISH" }] : undefined,
+      attachments: [
+        // logo des mails HTML, intégré au message
+        ...(html && (await logo()) ? [{ filename: "tropicom.png", content: (await logo())!, cid: LOGO_CID }] : []),
+        ...(ics ? [{ filename: "rendez-vous-tropicom.ics", content: ics, contentType: "text/calendar; charset=utf-8; method=PUBLISH" }] : []),
+      ],
     });
     return true;
   } catch (e) {
