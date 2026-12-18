@@ -21,15 +21,14 @@ import { useSpotlight } from "./useSpotlight";
 function Count({ value }: { value: string }) {
   const ref = useRef<HTMLElement>(null);
   const m = value.match(/^(\D*)(\d+)(.*)$/);
-  const [shown, setShown] = useState(m ? `${m[1]}0${m[3]}` : value);
+  // valeur finale dans le HTML serveur (lue par les moteurs) ; remise à 0 au chargement, juste avant l'animation
+  const [shown, setShown] = useState(value);
   useEffect(() => {
     if (!m) return;
     const el = ref.current!;
     const target = +m[2];
-    if (prefersReducedMotion()) {
-      setShown(value);
-      return;
-    }
+    if (prefersReducedMotion()) return;
+    setShown(`${m[1]}0${m[3]}`);
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -152,7 +151,7 @@ export default function ExpertiseDetail({ e, c }: { e: Expertise; c: ExpertiseCo
           {pad2(e.n)}
         </span>
         <nav className="xd-crumb" aria-label="Fil d’Ariane">
-          <a href="/expertises">
+          <a href="/#expertises">
             <svg viewBox="0 0 12 12" aria-hidden="true">
               <path d="M10 6H2.5M5.5 3 2.5 6l3 3" />
             </svg>

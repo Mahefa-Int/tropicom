@@ -22,11 +22,13 @@ const bangers = Bangers({
 /** adresse publique du site (liens absolus : aperçus de partage, sitemap, adresses canoniques) */
 const SITE_URL = process.env.SITE_URL || "https://www.tropicomagency.com";
 const DESCRIPTION =
-  "Agence de marketing digital et d'automatisation dédiée aux hôtels, lodges et tour-opérateurs de l'océan Indien : marque, contenus, réservations directes, réseaux sociaux.";
+  "Agence marketing basée à Madagascar pour hôtels, lodges et tour-opérateurs de l’océan Indien : marque, contenus, IA. Parlons de vos réservations directes.";
+/** titre de l'accueil (audit SEO) */
+const HOME_TITLE = "Agence marketing digital tourisme à Madagascar | Tropi’Com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Tropi'Com — Agence de marketing digital pour le tourisme, océan Indien", template: "%s — Tropi'Com" },
+  title: { default: HOME_TITLE, template: "%s — Tropi'Com" },
   description: DESCRIPTION,
   applicationName: "Tropi'Com",
   keywords: ["agence marketing digital Madagascar", "marketing hôtelier", "tourisme océan Indien", "réservations directes", "création de contenu", "site web hôtel", "réseaux sociaux tourisme"],
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Tropi'Com",
     locale: "fr_FR",
     url: "/",
-    title: "Tropi'Com — Agence de marketing digital pour le tourisme, océan Indien",
+    title: HOME_TITLE,
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },

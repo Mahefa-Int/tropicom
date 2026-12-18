@@ -216,6 +216,8 @@ export default function Testimonials({ reviews = FALLBACK_REVIEWS, summary }: { 
                 <svg className="tm-quote" viewBox="0 0 22 16" aria-hidden="true">
                   <path d="M0 0h10v10c0 3.4-2.6 5.6-9 6v-2.6c2.9-.4 4.3-1.5 4.6-3.4H0zM12 0h10v10c0 3.4-2.6 5.6-9 6v-2.6c2.9-.4 4.3-1.5 4.6-3.4H12z" />
                 </svg>
+                {/* « Nouveau » en haut à droite, en face des guillemets (sur la ligne des étoiles il ne tenait plus en 16 px) */}
+                {r.isNew && <span className="tm-new">Nouveau</span>}
                 <blockquote className="tm-text">
                   {r.text.split("\n").map((p, j) => (
                     <p key={j}>{p}</p>
@@ -236,7 +238,6 @@ export default function Testimonials({ reviews = FALLBACK_REVIEWS, summary }: { 
                 <div className="tm-meta">
                   <Stars rating={r.rating} />
                   {r.date && <span className="tm-date">{r.date}</span>}
-                  {r.isNew && <span className="tm-new">Nouveau</span>}
                 </div>
               </article>
             </li>

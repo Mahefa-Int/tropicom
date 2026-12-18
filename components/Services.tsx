@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import CtaIcon from "./CtaIcon";
 import { SERVICES } from "@/lib/services";
+import { expertiseHref } from "@/lib/expertises";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /** Texte avec retours à la ligne (« \n ») : <br/> précédé d'une espace pour le mobile. */
@@ -204,7 +204,7 @@ export default function Services() {
             <span className="big">05</span> EXPERTISES.
           </h2>
           <p className="svc-sub">
-            Un seul objectif : la réservation
+            Un seul objectif : la réservation{" "}
             <br />
             directe.
           </p>
@@ -219,17 +219,15 @@ export default function Services() {
             </span>
             <span>05</span>
           </p>
-          <a href="/expertises" className="cta svc-btn">
-            <CtaIcon />
-            <span className="cta-label">Découvrir plus</span>
-          </a>
         </div>
       </div>
 
       <div className="svc-cards">
         {SERVICES.map((s, i) => (
-          <article
+          // carte entière = lien vers la page du pôle (bulle « VOIR » au survol et au focus clavier)
+          <a
             key={s.n}
+            href={expertiseHref(s.slug)}
             className={`svc-card${s.title.includes("\n") ? " svc-card--2l" : ""}`}
             style={
               {
@@ -275,7 +273,7 @@ export default function Services() {
               ))}
             </div>
             <span className="svc-dot" aria-hidden="true"></span>
-          </article>
+          </a>
         ))}
       </div>
     </section>

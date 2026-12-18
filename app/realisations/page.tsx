@@ -12,9 +12,9 @@ import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/realisations" },
-  title: "Nos réalisations",
+  title: { absolute: "Études de cas : marketing d’hôtels et lodges | Tropi’Com" },
   description:
-    "Hôtels, lodges, tour-opérateurs, tables et salons : études de cas en trois temps, la situation de départ, notre réponse et les résultats.",
+    "12 études de cas à Madagascar et dans l’océan Indien : hôtels, lodges, tour-opérateurs, restaurants. Le contexte, notre approche, le résultat.",
 };
 
 /** liste dynamique : réalisations publiées (admin → Réalisations), dans l'ordre d'affichage */

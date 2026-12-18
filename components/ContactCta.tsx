@@ -12,7 +12,7 @@ import { prefersReducedMotion } from "@/lib/motion";
  * Bulle à cheval sur la FAQ, animée en JS : reflet irisé aux couleurs de la charte (bleu ca, jaune doré,
  * rose magenta) qui tourne lentement, légère dérive vers la souris (ressort), parallaxe au défilement,
  * membrane qui « respire ». Volontairement discrète.
- * Bouton : /rendez-vous → lien Calendly réglé dans admin → Rendez-vous (lib/booking-link.ts).
+ * Bouton : vers la page Contact.
  */
 export default function ContactCta() {
   const decorRef = useRef<HTMLDivElement>(null);
@@ -114,7 +114,7 @@ export default function ContactCta() {
         <br />
         bons interlocuteurs, nous vous le disons aussi.
       </p>
-      <a href="/rendez-vous" className="cta ctc-cta">
+      <a href="/contact" className="cta ctc-cta">
         <CtaIcon />
         <span className="cta-label">Réserver un créneau</span>
       </a>

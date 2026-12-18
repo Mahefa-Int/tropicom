@@ -6,9 +6,9 @@ import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
-  title: "Contact",
+  title: { absolute: "Contact et diagnostic offert, Antananarivo | Tropi’Com" },
   description:
-    "Et si on faisait décoller votre projet ? Écrivez-nous, appelez-nous ou passez par WhatsApp : l'équipe Tropi'Com vous répond du lundi au vendredi, de 9 h à 17 h.",
+    "Parlez-nous de votre hôtel, lodge ou circuit : formulaire, e-mail, téléphone ou WhatsApp. L’équipe Tropi’Com vous répond sous 48 h, du lundi au vendredi.",
 };
 
 export default function ContactPage() {

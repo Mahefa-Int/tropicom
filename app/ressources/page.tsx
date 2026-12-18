@@ -6,9 +6,9 @@ import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ressources" },
-  title: "Ressources",
+  title: { absolute: "Observatoire et guides du tourisme digital | Tropi’Com" },
   description:
-    "Études, guides pratiques et analyses pour les professionnels du tourisme de l'Océan Indien : l'Observatoire 2026 du digital touristique, guides PDF et journal.",
+    "L’Observatoire 2026 du digital touristique de l’océan Indien et des guides gratuits pour hôteliers : avis clients, réservation directe, contenus, fiches.",
 };
 
 export default function RessourcesPage() {

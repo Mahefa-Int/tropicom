@@ -48,9 +48,9 @@ export default function Footer() {
         <h2 className="footer-title">Navigation</h2>
         <ul>
           <li><a href="/">Accueil</a></li>
-          <li><a href="/agence/equipe">L’Agence</a></li>
+          <li><a href="/agence/notre-histoire">L’Agence</a></li>
           <li><a href="/realisations">Réalisations</a></li>
-          <li><a href="/expertises">Expertises</a></li>
+          <li><a href="/#expertises">Expertises</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
@@ -59,8 +59,8 @@ export default function Footer() {
         <h2 className="footer-title">Restons en contact</h2>
         <ul>
           <li><a href="mailto:admin@tropicomagency.com" className="footer-mail">admin@tropicomagency.com</a></li>
-          <li><a href="tel:+40746907300">+40 746 907 300</a></li>
-          <li><a href="tel:+261386049449">+261 38 60 494 49</a></li>
+          <li><a href={CONTACT.whatsapp.href} target="_blank" rel="noreferrer">WhatsApp&nbsp;: {CONTACT.whatsapp.label}</a></li>
+          <li><a href="https://wa.me/261386049449" target="_blank" rel="noreferrer">WhatsApp&nbsp;: {CONTACT.phone.label}</a></li>
         </ul>
       </div>
 
@@ -120,8 +120,8 @@ export default function Footer() {
 
       <p className="footer-copy">Copyright©2027 Tropi’com Agency. Tous droits réservés.</p>
       <ul className="footer-legal">
-        <li><a href="#">Conditions d’utilisation</a></li>
-        <li><a href="#">Politique de confidentialité</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/politique-de-confidentialite">Politique de confidentialité</a></li>
       </ul>
     </footer>
   );

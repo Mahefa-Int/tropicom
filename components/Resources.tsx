@@ -8,7 +8,7 @@ import { useSpotlight } from "./useSpotlight";
 
 /**
  * Page « Ressources » (maquette 1440 × 2493, mise en page à partir du haut de la page, barre de menu comprise).
- * - Haut : « L'ANCIEN BLOG, CONVERTI EN MACHINE À AUTORITÉ. » (DM Sans 500 72 / 70, -6 %), texte 24 / 32,
+ * - Haut : « ÉTUDES ET GUIDES POUR LES HÔTELIERS DE L’OCÉAN INDIEN. » (DM Sans 500 72 / 70, -6 %), texte 24 / 32,
  *   bloc bleu ca 450 × 600 (emplacement d'image) et carte « Nouvelle édition » ;
  * - trois cartes : L'Observatoire, Les Guides, Le journal ;
  * - bloc Observatoire : couverture du rapport (image), thèmes, inscription par e-mail ;
@@ -18,7 +18,7 @@ import { useSpotlight } from "./useSpotlight";
 const inter = Inter({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-inter", display: "swap" });
 
 const HUBS = [
-  { title: "L’Observatoire", text: ["L’étude anuelle du digital touristique de l’Océan", "Indien."], link: "Recevoir l’étude", href: "#observatoire", side: "right" },
+  { title: "L’Observatoire", text: ["L’étude annuelle du digital touristique de l’Océan", "Indien."], link: "Recevoir l’étude", href: "#observatoire", side: "right" },
   { title: "Les Guides", text: ["Des méthodes actionnables, à télécharger et à", "appliquer."], link: "Voir les guides", href: "#guides", side: "left" },
   { title: "Le journal", text: ["Analyses courtes, décryptages d’algorithmes retours", "de terrain."], link: "Lire le journal", href: "#", side: "left" },
 ] as const;
@@ -110,13 +110,13 @@ export default function Resources() {
       <section className="rs-hero" data-reveal aria-labelledby="rs-title">
         <h1 className="rs-title" id="rs-title">
           <span className="rs-l">
-            <span>L’ANCIEN BLOG,</span>
+            <span>ÉTUDES ET GUIDES</span>
           </span>
           <span className="rs-l">
-            <span>CONVERTI EN MACHINE À</span>
+            <span>POUR LES HÔTELIERS DE</span>
           </span>
           <span className="rs-l">
-            <span>AUTORITÉ.</span>
+            <span>L’OCÉAN INDIEN.</span>
           </span>
         </h1>
         <p className="rs-lead">
@@ -200,7 +200,7 @@ export default function Resources() {
                 <span className="rs-guide-n">Guide {g.n}</span>
                 <span className="rs-guide-pdf">PDF</span>
                 <h3>{lines(g.title)}</h3>
-                <span className="rs-guide-by">Guide Tropi.com</span>
+                <span className="rs-guide-by">Guide Tropi’Com</span>
               </article>
               <p className="rs-guide-text">{lines(g.text)}</p>
               <a className="rs-guide-dl" href="#">

@@ -11,7 +11,7 @@ export default function ExpertisesNav({ current, id }: { current?: string; id?: 
       <header className="exn-head">
         <h2 id="exn-title">{current ? "Les autres expertises" : "Nos cinq expertises"}</h2>
         {current && (
-          <a href="/expertises" className="exn-all">
+          <a href="/#expertises" className="exn-all">
             Vue d’ensemble
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M5 11 11 5M6 5h5v5" />

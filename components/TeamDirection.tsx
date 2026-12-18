@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /**
- * Page « Notre histoire » — « 03 — Direction » : Josceline (maquette 51, 1440 × 661).
+ * Page « L’équipe » (/agence/equipe) — « 03 — Direction » : Josceline (maquette 51, 1440 × 661).
  * Carte photo 340 × 420 en (64, 161), coins 24 ; badge « Tropi'Com — Fondatrice » penché, à cheval sur la carte
  * (/images/equipe/badge-fondatrice.webp, découpé dans la maquette) ; nom 600 70 px ; rôle 22,6 px ;
  * 3 lignes intitulé (13,1 px gras #707070) / valeur (20 px), centrées sur y 296,5 / 405 / 512.

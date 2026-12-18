@@ -7,21 +7,22 @@ import { EXPERTISES, expertiseHref } from "@/lib/expertises";
 
 // menu : « L'Agence » (trois sous-pages) et « Expertises » (cinq pages) ouvrent un sous-menu
 type Sub = { label: string; href: string; text: string; img: string };
-type Item = { label: string; href: string; children?: Sub[] };
+type Item = { label: string; href: string; match?: string; children?: Sub[] }; // match : préfixe des pages qui allument le lien
 const LINKS: Item[] = [
   { label: "Accueil", href: "/" },
   {
     label: "L'Agence",
     href: "/agence",
     children: [
-      { label: "L'équipe", href: "/agence/equipe", text: "Qui sommes-nous, notre histoire, nos valeurs.", img: "/images/agence/equipe.webp" },
-      { label: "Notre histoire", href: "/agence/notre-histoire", text: "Des spécialistes, pas des polyvalents.", img: "/images/equipe/josceline.webp" },
+      { label: "L'équipe", href: "/agence/equipe", text: "Des spécialistes, pas des polyvalents.", img: "/images/equipe/josceline.webp" },
+      { label: "Notre histoire", href: "/agence/notre-histoire", text: "Qui sommes-nous, notre histoire, nos valeurs.", img: "/images/agence/equipe.webp" },
       { label: "Carrières", href: "/agence/carrieres", text: "Faire rayonner l'océan Indien, depuis l'océan Indien.", img: "/images/carriere/tournage.webp" },
     ],
   },
   {
     label: "Expertises",
-    href: "/expertises",
+    href: "/#expertises", // section « 05 Expertises » de l'accueil (plus de page /expertises)
+    match: "/expertises/",
     children: EXPERTISES.map((e) => ({ label: e.label, href: expertiseHref(e.slug), text: e.promise, img: e.img })),
   },
   { label: "Réalisations", href: "/realisations" },
@@ -29,10 +30,11 @@ const LINKS: Item[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-const CLEAR_PAGES = ["/agence/carrieres", "/expertises"];
+const CLEAR_PAGES = ["/agence/carrieres"];
 
 /** lien actif : la page elle-même, ou le parent d'une sous-page */
-const isActive = (href: string, path: string) => (href === "/" ? path === "/" : !href.startsWith("#") && path.startsWith(href));
+const isActive = (href: string, path: string, match?: string) =>
+  match ? path.startsWith(match) : href === "/" ? path === "/" : !href.startsWith("#") && path.startsWith(href);
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -81,7 +83,7 @@ export default function Navbar() {
               >
                 <button
                   type="button"
-                  className={"nav-parent" + (isActive(item.href, pathname) ? " active" : "")}
+                  className={"nav-parent" + (isActive(item.href, pathname, item.match) ? " active" : "")}
                   aria-expanded={sub === item.label}
                   aria-controls={"nav-sub-" + item.href.slice(1)}
                   onClick={() => {
@@ -129,7 +131,7 @@ export default function Navbar() {
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className={isActive(item.href, pathname) ? "active" : undefined}
+                  className={isActive(item.href, pathname, item.match) ? "active" : undefined}
                   onClick={(e) => {
                     if (item.href === "#") e.preventDefault();
                     setOpen(false);
@@ -141,13 +143,13 @@ export default function Navbar() {
             ),
           )}
         </ul>
-        <a href="/rendez-vous" className="cta cta-mobile">
+        <a href="/contact" className="cta cta-mobile">
           <CtaIcon />
           <span className="cta-label">Demander un diagnostic</span>
         </a>
       </nav>
 
-      <a href="/rendez-vous" className="cta cta-desktop">
+      <a href="/contact" className="cta cta-desktop">
         <CtaIcon />
         <span className="cta-label">Demander un diagnostic</span>
       </a>

@@ -5,7 +5,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 /**
  * Nos atouts — entre « Pourquoi » et les destinations. Scène sticky : pendant le défilement, les 3 cartes
- * (421 × 522) arrivent l'une après l'autre et se posent côte à côte, centres à −464 / 0 / +464 du milieu,
+ * (421 × 610) arrivent l'une après l'autre et se posent côte à côte, centres à −464 / 0 / +464 du milieu,
  * penchées −3° / 0° / +3°. La ligne verte → jaune du parcours passe derrière elles.
  * Chaque carte : panneau du haut (schéma « Océan Indien », projecteur, puce), titre, pastilles, texte, point de couleur.
  * Images : /images/atouts/*.webp (découpées dans la maquette, à remplacer par les originaux si besoin).
@@ -24,8 +24,9 @@ type Card = {
 function Orbit() {
   const markets = [
     { name: "Europe", x: 186, y: 6.5, center: true },
-    { name: "Asie", x: 19.5, y: 66.5, center: true },
-    { name: "Afrique australe", x: 299, y: 66.5 },
+    // pastilles du bord : calées sur le bord du cadre (texte 16 px minimum, elles ne doivent pas en sortir)
+    { name: "Asie", x: 6, y: 66.5 },
+    { name: "Afrique australe", x: 367, y: 66.5, right: true },
     { name: "Golfe", x: 311, y: 163, center: true },
     { name: "Inde", x: 69, y: 166, center: true },
   ];
@@ -39,7 +40,7 @@ function Orbit() {
       {markets.map((m, i) => (
         <span
           key={m.name}
-          className={"atu-orbit-pill" + (m.center ? " is-centered" : "")}
+          className={"atu-orbit-pill" + (m.center ? " is-centered" : "") + ("right" in m && m.right ? " is-right" : "")}
           style={{ "--x": m.x, "--y": m.y, "--k": i } as React.CSSProperties}
         >
           {m.name}
@@ -105,7 +106,7 @@ export default function Strengths() {
     const grad = gradRef.current!;
     const svg = path.ownerSVGElement!;
     const cards = Array.from(sec.querySelectorAll<HTMLElement>(".atu-card"));
-    const mq = matchMedia("(max-width: 900px)");
+    const mq = matchMedia("(max-width: 1199px)");
     const still = prefersReducedMotion();
     let samples: { l: number; y: number }[] = [];
     let total = 1;

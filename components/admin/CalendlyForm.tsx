@@ -10,7 +10,7 @@ export default function CalendlyForm({ url }: { url: string }) {
     <form action={action} className="adm-card adm-stack" style={{ marginBottom: 16 }}>
       <h2>Lien de prise de rendez-vous</h2>
       <p className="adm-card-text">
-        Les boutons « Demander un diagnostic », « Réserver un créneau » et « Prendre rendez-vous » du site ouvrent ce lien. Laissé vide, ces boutons ne font rien.
+        Le bouton « Prendre rendez-vous » de la page Contact ouvre ce lien. Laissé vide, ce bouton ne fait rien.
       </p>
       {state?.error && <p className="adm-alert adm-alert--error">{state.error}</p>}
       {state?.ok && <p className="adm-alert adm-alert--ok">{state.ok}</p>}

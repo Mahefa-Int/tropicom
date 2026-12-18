@@ -18,7 +18,7 @@ function Arrow() {
 export default function AgencyJoin() {
   return (
     <section className="agj" data-reveal aria-label="L'équipe et les carrières">
-      <a href="/agence/notre-histoire" className="agj-card agj-card--team">
+      <a href="/agence/equipe" className="agj-card agj-card--team">
         <span className="agj-tag">L&apos;ÉQUIPE · 18 SPÉCIALISTES</span>
         <span className="agj-faces" aria-hidden="true">
           {Array.from({ length: 5 }, (_, i) => (

@@ -3,7 +3,7 @@ import { db, schema } from "@/lib/db";
 
 /**
  * Lien de prise de rendez-vous (Calendly), réglé dans admin → Rendez-vous.
- * Tous les boutons « Demander un diagnostic », « Réserver un créneau », « Prendre rendez-vous » mènent à /rendez-vous :
+ * Le bouton « Prendre rendez-vous » (page Contact) mène à /rendez-vous :
  * components/CalendlyPopup.tsx les ouvre en fenêtre ; sans JavaScript, /rendez-vous
  * redirige vers ce lien. Sans lien, les boutons ne font rien.
  * La prise de rendez-vous intégrée (components/Booking.tsx) est désactivée pour le moment.

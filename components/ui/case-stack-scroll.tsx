@@ -115,7 +115,7 @@ export function deckPose(i: number, v: number, count: number) {
 
 export default function CaseStackScroll({
   cards = CARDS,
-  cursorLabel = "Voir l’étude cas",
+  cursorLabel = "Voir l’étude de cas",
   cardButton = "",
   onSelect,
   top = 0,
@@ -239,7 +239,7 @@ export default function CaseStackScroll({
     }
   }, [count, top])
 
-  // la bulle « Voir l'étude cas » suit la souris au survol d'une carte
+  // la bulle « Voir l'étude de cas » suit la souris au survol d'une carte
   useEffect(() => {
     const stage = stageRef.current
     const cur = cursorRef.current
@@ -318,7 +318,7 @@ const CSS = `
 .cs-card-in{position:absolute;inset:0;overflow:hidden;display:block}
 .cs-root.cs-lifting .cs-card.cs-on{cursor:none}
 .cs-cursor{position:absolute;left:0;top:0;z-index:30;pointer-events:none;width:0;height:0}
-.cs-cursor span{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:var(--rose-magenta,#de0b7d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.2;padding:0 14px;transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px -10px rgb(222 11 125 / .7)}
+.cs-cursor span{position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:var(--rose-magenta,#de0b7d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;text-align:center;line-height:1.2;padding:0 14px;transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px -10px rgb(222 11 125 / .7)}
 .cs-root.cs-lifting .cs-cursor span{transform:scale(1)}
 @media (hover: none){.cs-cursor{display:none}}
 
@@ -328,10 +328,10 @@ const CSS = `
 .cs-case-img{position:absolute;left:16px;top:16px;width:1280px;height:400px;border-radius:24px;background-size:cover;background-position:center}
 /* nom : DM Sans 500, 68 px, -2 % */
 .cs-case-title{position:absolute;left:26.5px;top:455.8px;font-size:68.5px;font-weight:500;line-height:68px;letter-spacing:-.02em;white-space:nowrap}
-/* « Nos réalisations » : 15 px */
-.cs-case-sub{position:absolute;left:26.5px;top:540.9px;font-size:15.3px;line-height:15px;letter-spacing:-.03em}
+/* « Nos réalisations » : 15 px au dessin, jamais sous 16 px à l’écran (la face est réduite par --cs-k) */
+.cs-case-sub{position:absolute;left:26.5px;top:540.9px;font-size:calc(15.3px * max(1, 16 / (15.3 * 0.9 * var(--cs-k,.4))));line-height:1;letter-spacing:-.03em}
 /* bouton 164 × 50 à 16 px du coin bas droit (même dessin que les boutons du site) */
-.cs-case-btn{position:absolute;right:16px;bottom:16px;height:50px;display:flex;align-items:center;gap:10px;padding:3px 17px 3px 3px;border-radius:14px;background:#fff;color:#000;font-size:13px;font-weight:500;letter-spacing:-.02em}
+.cs-case-btn{position:absolute;right:16px;bottom:16px;transform:scale(max(1, 16 / (13 * 0.9 * var(--cs-k,.4))));transform-origin:100% 100%;height:50px;display:flex;align-items:center;gap:10px;padding:3px 17px 3px 3px;border-radius:14px;background:#fff;color:#000;font-size:13px;font-weight:500;letter-spacing:-.02em}
 .cs-case-btn-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#000}
 .cs-case-btn-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* halos de couleur : au-dessus de la photo, sous le texte et le bouton */

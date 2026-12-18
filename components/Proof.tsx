@@ -6,7 +6,7 @@ export default function Proof() {
         <span className="line"><span>Ce que ça change,</span></span>
         <span className="line line-muted"><span>concrètement.</span></span>
       </h2>
-      <p className="proof-sub">Trois etablissements, trois points de départ, trois résultats mesurés sur douze mois.</p>
+      <p className="proof-sub">Hôtels, cafés, écolodges : voyez ce que nous avons construit pour eux.</p>
 
       <p className="proof-tag">
         <span className="dot" aria-hidden="true"></span>Preuve

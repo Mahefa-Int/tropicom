@@ -136,9 +136,8 @@ export default function AgencyHero() {
         QUI SOMMES-NOUS.
       </h1>
       <p className="agh-text">
-        Le récit fondateur actuel est votre meilleur actif éditorial. Il est juste trop long et trop intime <br />
-        pour la première visite d&apos;un directeur de groupe. Version resserrée, même sincérité, plus <br />
-        de tenue.
+        Une agence née à Madagascar d&apos;un constat simple : les plus belles adresses <br />
+        de l&apos;océan Indien sont souvent les moins visibles.
       </p>
 
       <p className="agh-tag">

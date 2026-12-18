@@ -6,8 +6,9 @@ import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/agence/carrieres" },
-  title: "Carrières",
-  description: "Rejoindre Tropi'Com : faire rayonner l'océan Indien, depuis l'océan Indien. Postes ouverts et candidature spontanée.",
+  title: { absolute: "Carrières : rejoindre une agence tourisme | Tropi’Com" },
+  description:
+    "Rejoignez Tropi’Com à Antananarivo : projets pour hôtels et lodges de l’océan Indien, tournages sur site. Postes ouverts et candidature spontanée.",
 };
 
 export default function CarrieresPage() {

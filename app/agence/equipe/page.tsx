@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import AgencyHero from "@/components/AgencyHero";
-import AgencyStory from "@/components/AgencyStory";
-import AgencyClick from "@/components/AgencyClick";
-import AgencyToday from "@/components/AgencyToday";
-import AgencyValues from "@/components/AgencyValues";
-import AgencyJoin from "@/components/AgencyJoin";
+import TeamHero from "@/components/TeamHero";
+import TeamDirection from "@/components/TeamDirection";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/agence/equipe" },
-  title: "L'équipe",
-  description: "Qui sommes-nous : l'équipe Tropi'Com, agence digitale basée à Madagascar, au service de l'hôtellerie de l'Océan Indien.",
+  title: { absolute: "L’équipe : spécialistes du marketing touristique | Tropi’Com" },
+  description:
+    "Stratégie, direction artistique, production, acquisition, technologie : rencontrez l’équipe Tropi’Com et votre interlocuteur dédié à Antananarivo.",
 };
 
 export default function EquipePage() {
@@ -20,12 +17,8 @@ export default function EquipePage() {
     <>
       <Navbar />
       <main>
-        <AgencyHero />
-        <AgencyStory />
-        <AgencyClick />
-        <AgencyToday />
-        <AgencyValues />
-        <AgencyJoin />
+        <TeamHero />
+        <TeamDirection />
       </main>
       <Footer />
       <RevealObserver />

@@ -10,7 +10,7 @@ import GlowField, { type Glow } from "./GlowField";
  * turquoise (traînées floues), titre, paragraphe et bouton « Recevoir le rapport ».
  * Images : /images/observatoire/rapport-couverture.webp (fichier fourni, détouré, posé sur le fond #171616 de la carte)
  * ; fond turquoise : halos CSS (GlowField), positions ajustées par calcul sur l'ancienne image de la maquette.
- * À COMPLÉTER : le nombre d'établissements analysés ([N]) et le lien du bouton.
+ * À COMPLÉTER : le nombre d'établissements analysés (texte sans nombre pour l'instant) et le lien du bouton.
  */
 // trois traînées turquoise en diagonale (repère du fond : 796 × 628)
 const OBS_GLOWS: Glow[] = [
@@ -57,7 +57,7 @@ export default function Observatory() {
         touristique - Océan Indien 2026.
       </h2>
       <p className="obs-text">
-        Nous avons analysé la présence en ligne de [N] établissements haut de gamme de <br />
+        Nous avons analysé la présence en ligne des établissements haut de gamme de <br />
         la zone : site, réservation directe, référencement, réseaux sociaux, e-réputation, <br />
         visibilité dans les IA génératives. Le rapport complet, les scores par territoire, et les <br />
         dix écarts qui expliquent la majorité des résultats.

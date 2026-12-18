@@ -262,10 +262,10 @@ export function CareersOffer() {
           Les offres du <br />
           moment.
         </h3>
-        <p className="car-card-ph">[Intitulés des postes en cours]</p>
+        <p className="car-card-ph">Aucun poste ouvert pour le moment.</p>
         <a href="/contact" className="cta car-cta car-card-cta">
           <CtaIcon />
-          <span className="cta-label">Voir les postes ouverts</span>
+          <span className="cta-label">Postuler</span>
         </a>
       </div>
       <div className="car-card car-card--apply">
@@ -275,10 +275,13 @@ export function CareersOffer() {
           Écrivez-nous quand <br />
           même.
         </h3>
-        <p className="car-card-ph">[Nous gardons les bons profils]</p>
+        <p className="car-card-ph">
+          Nous conservons les profils qui nous intéressent <br />
+          pour nos prochains recrutements.
+        </p>
         <a href="/contact" className="cta car-cta car-card-cta">
           <CtaIcon />
-          <span className="cta-label">Nous écrire</span>
+          <span className="cta-label">Envoyer ma candidature</span>
         </a>
       </div>
     </section>

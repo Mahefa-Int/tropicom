@@ -80,7 +80,7 @@ export default function RealisationsList({ cards }: { cards: CaseCard[] }) {
             <p className="rl-cta-k">Votre projet ici ?</p>
             <h2 id="rl-cta-t">Un enjeu comparable ?</h2>
             <p className="rl-cta-p">Le diagnostic est offert.</p>
-            <a href="/#contact" className="cta rl-cta-btn">
+            <a href="/contact" className="cta rl-cta-btn">
               <CtaIcon />
               <span className="cta-label">Demander un diagnostic</span>
             </a>

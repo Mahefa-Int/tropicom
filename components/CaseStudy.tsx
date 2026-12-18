@@ -273,7 +273,7 @@ export default function CaseStudy({ data }: { data: CaseData }) {
         <section className="cs-cta" data-reveal aria-labelledby="cs-cta-t">
           <h2 id="cs-cta-t">Un enjeu comparable ?</h2>
           <p>Le diagnostic est offert.</p>
-          <a href="/#contact" className="cta cs-cta-btn">
+          <a href="/contact" className="cta cs-cta-btn">
             <CtaIcon />
             <span className="cta-label">Demander un diagnostic</span>
           </a>

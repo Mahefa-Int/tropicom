@@ -6,6 +6,7 @@
  */
 export type Service = {
   n: string;
+  slug: string;       // page du pôle : /expertises/[slug]
   title: string;
   rotate: number;      // inclinaison en degrés
   accent: string;      // couleur du petit carré et des soulignements
@@ -23,6 +24,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     n: "01",
+    slug: "marque",
     title: "Marque & Direction artistique",
     rotate: -3,
     accent: "#ffffff",
@@ -31,7 +33,7 @@ export const SERVICES: Service[] = [
       { src: "/images/services/01-marque-papeterie.webp", alt: "Papeterie d’hôtel dans un plateau en rotin" },
     ],
     lead: "Une identité qui justifie votre prix",
-    desc: "Plateforme de marque, identité visuelle,\ncharte, nommage, éditions print,\nsignalétique, brand book multi-\nétablissements.",
+    desc: "Plateforme de marque, identité visuelle,\ncharte, nommage, éditions print,\nsignalétique, brand book\nmulti-établissements.",
     tags: [
       ["Identité visuelle", "Systèmes typographiques"],
       ["Conception de logo", "Conception d’emballage"],
@@ -41,6 +43,7 @@ export const SERVICES: Service[] = [
   },
   {
     n: "02",
+    slug: "contenu",
     title: "Contenu & Studio",
     rotate: 3,
     accent: "#ffffff",
@@ -59,6 +62,7 @@ export const SERVICES: Service[] = [
   },
   {
     n: "03",
+    slug: "academy",
     title: "Academy -Coaching &\nFormation",
     rotate: -3,
     accent: "var(--rose-magenta)",
@@ -77,6 +81,7 @@ export const SERVICES: Service[] = [
   },
   {
     n: "04",
+    slug: "acquisition",
     title: "Acquisition & Réservation\ndirecte",
     rotate: 3,
     accent: "#c9a227",
@@ -85,7 +90,7 @@ export const SERVICES: Service[] = [
       { src: "/images/services/04-acquisition-seo.jpg", alt: "Lettres SEO" },
     ],
     lead: "Être trouvé à l’instant précis où l’on vous cherche",
-    desc: "Site et moteur de réservation, SEO, GEO (IA génératives),\nGoogle Ads & Hotel Ads, méta-moteurs, réseaux sociaux, e-\nmailing, distribution et plateformes de voyage.",
+    desc: "Site et moteur de réservation, SEO, GEO (IA génératives),\nGoogle Ads & Hotel Ads, méta-moteurs, réseaux sociaux,\ne-mailing, distribution et plateformes de voyage.",
     tags: [
       ["Référencement", "Moteur de réservation"],
       ["Acquisition de clients", "SEO"],
@@ -95,6 +100,7 @@ export const SERVICES: Service[] = [
   },
   {
     n: "05",
+    slug: "labs",
     title: "Labs - IA & Automatisation",
     rotate: -3,
     accent: "var(--jaune-dore)",
@@ -103,7 +109,7 @@ export const SERVICES: Service[] = [
       { src: "/images/services/05-labs-main-ia.jpg", alt: "Main robotique et main humaine autour des lettres AI" },
     ],
     lead: "Répondre à tout le monde, en quatre langues, en continu",
-    desc: "Agent conversationnel sur votre site et WhatsApp, veille et pilotage d’e-\nréputation, réponse assistée aux avis, recommandation personnalisée\npendant le séjour.",
+    desc: "Agent conversationnel sur votre site et WhatsApp, veille et pilotage\nd’e-réputation, réponse assistée aux avis, recommandation personnalisée\npendant le séjour.",
     tags: [
       ["IA conversationnelle", "Automatisation"],
       ["Chatbots", "WhatsApp"],

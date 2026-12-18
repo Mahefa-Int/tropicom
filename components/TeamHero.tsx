@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /**
- * Page « Notre histoire » — haut de page « Des Spécialistes, Pas Des Polyvalents. » + schéma
+ * Page « L’équipe » (/agence/equipe) — haut de page « Des Spécialistes, Pas Des Polyvalents. » + schéma
  * « Vous ne racontez jamais votre histoire deux fois. » (maquettes 52 et 53, assemblées sur 1440 × 1270).
  * Fond : sans image — taches de lumière en CSS (dégradés radiaux floutés) animées en JS.
  * Ligne : 24 d'épaisseur, dégradé horizontal bleu ca (x 440) → jaune (x 1440), dessinée au défilement,

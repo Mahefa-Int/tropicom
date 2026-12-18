@@ -27,6 +27,7 @@ export default function Hero() {
   useEffect(() => {
     const counter = counterRef.current;
     if (!counter) return;
+    counter.textContent = "0"; // « 48 » est écrit dans le HTML serveur ; l'animation repart de 0
     let raf = 0;
     const timer = window.setTimeout(() => {
       const target = 48;
@@ -201,7 +202,7 @@ export default function Hero() {
                 </svg>
               </span>
               <strong>
-                <span className="counter" ref={counterRef}>0</span> H
+                <span className="counter" ref={counterRef}>48</span> H
               </strong>
             </div>
           </div>
